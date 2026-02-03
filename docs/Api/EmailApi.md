@@ -4,15 +4,79 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**authorizeEmail()**](EmailApi.md#authorizeEmail) | **GET** /employers/{employerId}/email/authorize | Microsoft login for authorization |
 | [**getEmailEmail()**](EmailApi.md#getEmailEmail) | **GET** /employers/{employerId}/email/{emailId} | Get Email |
 | [**getMailSettingsEmail()**](EmailApi.md#getMailSettingsEmail) | **GET** /employers/{employerId}/email/settings | Get MailSettings |
 | [**indexEmail()**](EmailApi.md#indexEmail) | **GET** /employers/{employerId}/email | List Emails |
 | [**resendEmailEmail()**](EmailApi.md#resendEmailEmail) | **POST** /employers/{employerId}/email/{emailId} | Re-send Email |
+| [**saveOAuthTokenEmail()**](EmailApi.md#saveOAuthTokenEmail) | **POST** /employers/{employerId}/email/token | Update token details by Authorization code |
 | [**testMailSettingsEmail()**](EmailApi.md#testMailSettingsEmail) | **POST** /employers/{employerId}/email/settings/test | Send Test Email |
 | [**updateMailSettingsEmail()**](EmailApi.md#updateMailSettingsEmail) | **PUT** /employers/{employerId}/email/settings | Update MailSettings |
 | [**verifyMailSettingsEmail()**](EmailApi.md#verifyMailSettingsEmail) | **POST** /employers/{employerId}/email/settings/verify | Email Verification (Request) |
 | [**verifyMailSettingsResponseEmail()**](EmailApi.md#verifyMailSettingsResponseEmail) | **PUT** /employers/{employerId}/email/settings/verify | Email Verification (Respond) |
 
+
+## `authorizeEmail()`
+
+```php
+authorizeEmail($employerId): string
+```
+
+Microsoft login for authorization
+
+Redirects the user to Microsoft login for authorization.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\EmailApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string
+
+try {
+    $result = $apiInstance->authorizeEmail($employerId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling EmailApi->authorizeEmail: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**|  | |
+
+### Return type
+
+**string**
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `getEmailEmail()`
 
@@ -270,6 +334,69 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `saveOAuthTokenEmail()`
+
+```php
+saveOAuthTokenEmail($employerId, $code)
+```
+
+Update token details by Authorization code
+
+Stores token details (access and refresh tokens) in the database by receiving the authorization code   and exchanging it for tokens using the Microsoft identity platform.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\EmailApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string
+$code = 'code_example'; // string | The authorization code returned by Microsoft after user consent.
+
+try {
+    $apiInstance->saveOAuthTokenEmail($employerId, $code);
+} catch (Exception $e) {
+    echo 'Exception when calling EmailApi->saveOAuthTokenEmail: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**|  | |
+| **code** | **string**| The authorization code returned by Microsoft after user consent. | [optional] |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `testMailSettingsEmail()`
 
 ```php
@@ -391,7 +518,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

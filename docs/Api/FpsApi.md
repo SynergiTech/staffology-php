@@ -5,15 +5,19 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**createFps()**](FpsApi.md#createFps) | **POST** /employers/{employerId}/rti/fps/{taxYear} | Create FPS |
+| [**createFpsWithMultipleEmployeesFps()**](FpsApi.md#createFpsWithMultipleEmployeesFps) | **POST** /employers/{employerId}/rti/fps/multiple/{taxYear} | Create FPS with multiple employees |
 | [**deleteFps()**](FpsApi.md#deleteFps) | **DELETE** /employers/{employerId}/rti/fps/{taxYear}/{id} | Delete FPS |
 | [**getFps()**](FpsApi.md#getFps) | **GET** /employers/{employerId}/rti/fps/{taxYear}/{id} | Get FPS |
+| [**getFpsesForEmployeeFps()**](FpsApi.md#getFpsesForEmployeeFps) | **GET** /employers/{employerId}/rti/fps/{taxYear}/employee/{employeeId} | Get all FPS for Employee |
 | [**getXmlRequestFps()**](FpsApi.md#getXmlRequestFps) | **GET** /employers/{employerId}/rti/fps/{taxYear}/{id}/xml/request | Get XML Request |
 | [**listFps()**](FpsApi.md#listFps) | **GET** /employers/{employerId}/rti/fps/{taxYear} | List FPS |
 | [**markAsAcceptedFps()**](FpsApi.md#markAsAcceptedFps) | **POST** /employers/{employerId}/rti/fps/{taxYear}/{id}/markasaccepted | Mark as Sent |
 | [**mostRecentForEmployeeFps()**](FpsApi.md#mostRecentForEmployeeFps) | **GET** /employers/{employerId}/rti/fps/{taxYear}/mostrecentforemployee/{employeeId} | Get most recent FPS for Employee |
+| [**mostRecentForEmployeesFps()**](FpsApi.md#mostRecentForEmployeesFps) | **POST** /employers/{employerId}/rti/fps/{taxYear}/mostrecentforemployees | Get most recent FPS for Employees |
 | [**requiringAttentionFps()**](FpsApi.md#requiringAttentionFps) | **GET** /employers/{employerId}/rti/fps/requiringattention | FPS Requiring Attention |
 | [**submitFps()**](FpsApi.md#submitFps) | **POST** /employers/{employerId}/rti/fps/{taxYear}/{id}/submit | Submit FPS |
 | [**updateFps()**](FpsApi.md#updateFps) | **PUT** /employers/{employerId}/rti/fps/{taxYear}/{id} | Update FPS |
+| [**updateFpsWithMultipleEmployeesFps()**](FpsApi.md#updateFpsWithMultipleEmployeesFps) | **PUT** /employers/{employerId}/rti/fps/multiple/{taxYear}/{id} | Update FPS with multiple employees |
 
 
 ## `createFps()`
@@ -75,7 +79,73 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `createFpsWithMultipleEmployeesFps()`
+
+```php
+createFpsWithMultipleEmployeesFps($employerId, $taxYear, $fps): \SynergiTech\Staffology\Model\Fps
+```
+
+Create FPS with multiple employees
+
+Creates a new Full Payment Submission.  This is limited to corrections, to a previous year, for multiple employees.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\FpsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string
+$taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
+$fps = new \SynergiTech\Staffology\Model\Fps(); // \SynergiTech\Staffology\Model\Fps
+
+try {
+    $result = $apiInstance->createFpsWithMultipleEmployeesFps($employerId, $taxYear, $fps);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FpsApi->createFpsWithMultipleEmployeesFps: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**|  | |
+| **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
+| **fps** | [**\SynergiTech\Staffology\Model\Fps**](../Model/Fps.md)|  | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\Fps**](../Model/Fps.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -199,6 +269,72 @@ try {
 ### Return type
 
 [**\SynergiTech\Staffology\Model\Fps**](../Model/Fps.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getFpsesForEmployeeFps()`
+
+```php
+getFpsesForEmployeeFps($employerId, $taxYear, $employeeId): \SynergiTech\Staffology\Model\Fps[]
+```
+
+Get all FPS for Employee
+
+Returns all the Full Payment Submission that includes the specified employee
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\FpsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string
+$taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
+$employeeId = 'employeeId_example'; // string
+
+try {
+    $result = $apiInstance->getFpsesForEmployeeFps($employerId, $taxYear, $employeeId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FpsApi->getFpsesForEmployeeFps: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**|  | |
+| **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
+| **employeeId** | **string**|  | |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\Fps[]**](../Model/Fps.md)
 
 ### Authorization
 
@@ -479,6 +615,74 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `mostRecentForEmployeesFps()`
+
+```php
+mostRecentForEmployeesFps($employerId, $taxYear, $correction, $requestBody): \SynergiTech\Staffology\Model\Fps[]
+```
+
+Get most recent FPS for Employees
+
+Returns the most recent Full Payment Submission that includes the specified employees
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\FpsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string
+$taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
+$correction = false; // bool | Only search for FPS's submitted as a correction to a previous year
+$requestBody = array('requestBody_example'); // string[]
+
+try {
+    $result = $apiInstance->mostRecentForEmployeesFps($employerId, $taxYear, $correction, $requestBody);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FpsApi->mostRecentForEmployeesFps: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**|  | |
+| **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
+| **correction** | **bool**| Only search for FPS&#39;s submitted as a correction to a previous year | [optional] [default to false] |
+| **requestBody** | [**string[]**](../Model/string.md)|  | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\Fps[]**](../Model/Fps.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `requiringAttentionFps()`
 
 ```php
@@ -670,7 +874,75 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `updateFpsWithMultipleEmployeesFps()`
+
+```php
+updateFpsWithMultipleEmployeesFps($employerId, $taxYear, $id, $fps): \SynergiTech\Staffology\Model\Fps
+```
+
+Update FPS with multiple employees
+
+Updates an existing Full Payment Submission with multiple employees.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\FpsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string
+$taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
+$id = 'id_example'; // string
+$fps = new \SynergiTech\Staffology\Model\Fps(); // \SynergiTech\Staffology\Model\Fps
+
+try {
+    $result = $apiInstance->updateFpsWithMultipleEmployeesFps($employerId, $taxYear, $id, $fps);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FpsApi->updateFpsWithMultipleEmployeesFps: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**|  | |
+| **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
+| **id** | **string**|  | |
+| **fps** | [**\SynergiTech\Staffology\Model\Fps**](../Model/Fps.md)|  | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\Fps**](../Model/Fps.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

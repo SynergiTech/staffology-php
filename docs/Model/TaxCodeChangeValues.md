@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**employeeId** | **int** |  | [optional]
+**currentTaxCode** | **string** |  | [optional]
 **employee** | [**\SynergiTech\Staffology\Model\Item**](Item.md) |  | [optional]
-**payrollCode** | **string** |  | [optional]
+**employeeId** | **int** |  | [optional]
 **firstName** | **string** |  | [optional]
 **lastName** | **string** |  | [optional]
 **niNumber** | **string** |  | [optional]
+**payrollCode** | **string** |  | [optional]
 **periodChange** | **int** |  | [optional]
 **previousTaxCode** | **string** |  | [optional]
-**currentTaxCode** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

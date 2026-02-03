@@ -13,7 +13,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 ## `bankPaymentHmrcPayment()`
 
 ```php
-bankPaymentHmrcPayment($employerId, $taxYear, $periodEnding, $accept): \SynergiTech\Staffology\Model\BankPaymentInstructionReportResponse
+bankPaymentHmrcPayment($employerId, $taxYear, $periodEnding, $accept, $bankHoliday): \SynergiTech\Staffology\Model\BankPaymentInstructionReportResponse
 ```
 
 HMRC Bank Payment
@@ -43,9 +43,10 @@ $employerId = 'employerId_example'; // string
 $taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
 $periodEnding = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
 $accept = 'accept_example'; // string
+$bankHoliday = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\BankHolidayCollection(); // \SynergiTech\Staffology\Model\BankHolidayCollection
 
 try {
-    $result = $apiInstance->bankPaymentHmrcPayment($employerId, $taxYear, $periodEnding, $accept);
+    $result = $apiInstance->bankPaymentHmrcPayment($employerId, $taxYear, $periodEnding, $accept, $bankHoliday);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling HmrcPaymentApi->bankPaymentHmrcPayment: ', $e->getMessage(), PHP_EOL;
@@ -60,6 +61,7 @@ try {
 | **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
 | **periodEnding** | **\DateTime**|  | |
 | **accept** | **string**|  | [optional] |
+| **bankHoliday** | [**\SynergiTech\Staffology\Model\BankHolidayCollection**](../Model/.md)|  | [optional] |
 
 ### Return type
 
@@ -269,7 +271,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

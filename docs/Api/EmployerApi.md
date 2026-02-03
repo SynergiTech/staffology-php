@@ -15,6 +15,8 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**getEmployerOpeningBalancesEmployer()**](EmployerApi.md#getEmployerOpeningBalancesEmployer) | **GET** /employers/{id}/openingbalances | Get EmployerOpeningBalances |
 | [**getEvcOptInHistoryEmployer()**](EmployerApi.md#getEvcOptInHistoryEmployer) | **GET** /employers/{id}/evc | Get EVC OptIn History |
 | [**getGroupMembershipsEmployer()**](EmployerApi.md#getGroupMembershipsEmployer) | **GET** /employers/{id}/groups | Get Employer Groups |
+| [**getReenrolmentStatusEmployer()**](EmployerApi.md#getReenrolmentStatusEmployer) | **GET** /employers/reenrolmentstatus | Gets the re-enrolment status for the employer |
+| [**getUserEmployerEmployer()**](EmployerApi.md#getUserEmployerEmployer) | **GET** /employers/{id}/users/userEmployer | Get User Employer |
 | [**importCsvEmployer()**](EmployerApi.md#importCsvEmployer) | **POST** /employers/import | Import CSV |
 | [**indexEmployer()**](EmployerApi.md#indexEmployer) | **GET** /employers | List Employers |
 | [**listUsersEmployer()**](EmployerApi.md#listUsersEmployer) | **GET** /employers/{id}/users | List Users |
@@ -30,6 +32,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**updateAutomationSettingsEmployer()**](EmployerApi.md#updateAutomationSettingsEmployer) | **PUT** /employers/{id}/automation | Update Automation Settings |
 | [**updateCustomPayslipEmployer()**](EmployerApi.md#updateCustomPayslipEmployer) | **POST** /employers/{id}/custompayslip | Update Payslip Customisations |
 | [**updateEmployer()**](EmployerApi.md#updateEmployer) | **PUT** /employers/{id} | Update an Employer |
+| [**updateEmployerCanUsePremiumConnectorsEmployer()**](EmployerApi.md#updateEmployerCanUsePremiumConnectorsEmployer) | **PUT** /employers/{id}/can-use-premium-connectors | Update Can Use Premium Connectors Setting |
 | [**updateEmployerOpeningBalancesEmployer()**](EmployerApi.md#updateEmployerOpeningBalancesEmployer) | **PUT** /employers/{id}/openingbalances | Update EmployerOpeningBalances |
 | [**updateLogoEmployer()**](EmployerApi.md#updateLogoEmployer) | **POST** /employers/{id}/logo | Update Employer Logo |
 
@@ -91,7 +94,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -219,7 +222,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -699,6 +702,128 @@ try {
 ### Return type
 
 [**\SynergiTech\Staffology\Model\EmployerGroupMembership[]**](../Model/EmployerGroupMembership.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getReenrolmentStatusEmployer()`
+
+```php
+getReenrolmentStatusEmployer($id): \SynergiTech\Staffology\Model\ReenrolmentStatus
+```
+
+Gets the re-enrolment status for the employer
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\EmployerApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->getReenrolmentStatusEmployer($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling EmployerApi->getReenrolmentStatusEmployer: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**|  | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\ReenrolmentStatus**](../Model/ReenrolmentStatus.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getUserEmployerEmployer()`
+
+```php
+getUserEmployerEmployer($id): \SynergiTech\Staffology\Model\UserEmployer
+```
+
+Get User Employer
+
+Returns a UserEmployer for the given Employer Id
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\EmployerApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | The Id of the Employer you want to get the User from.
+
+try {
+    $result = $apiInstance->getUserEmployerEmployer($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling EmployerApi->getUserEmployerEmployer: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| The Id of the Employer you want to get the User from. | |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\UserEmployer**](../Model/UserEmployer.md)
 
 ### Authorization
 
@@ -1280,7 +1405,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1342,7 +1467,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1405,7 +1530,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1531,7 +1656,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1595,7 +1720,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1657,8 +1782,71 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `updateEmployerCanUsePremiumConnectorsEmployer()`
+
+```php
+updateEmployerCanUsePremiumConnectorsEmployer($id, $body)
+```
+
+Update Can Use Premium Connectors Setting
+
+Sets Can Use Premium Connectors Setting  A boolean value needs to be sent in the body to indicate if the employer can use premium connectors.  So sending false would result in the employer not being able to use the premium connectors.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\EmployerApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | The Id of the Employer you want to update.
+$body = True; // bool
+
+try {
+    $apiInstance->updateEmployerCanUsePremiumConnectorsEmployer($id, $body);
+} catch (Exception $e) {
+    echo 'Exception when calling EmployerApi->updateEmployerCanUsePremiumConnectorsEmployer: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| The Id of the Employer you want to update. | |
+| **body** | **bool**|  | [optional] |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
+- **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -1721,7 +1909,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

@@ -21,7 +21,9 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**employerUsersTenant()**](TenantApi.md#employerUsersTenant) | **GET** /tenants/{id}/employers/{employerId}/users | Get Employer Users |
 | [**getApiMailingListReportByIdTenant()**](TenantApi.md#getApiMailingListReportByIdTenant) | **GET** /tenants/{id}/reports/apimailinglist | Api Mailing List Report |
 | [**getApiMailingListReportTenant()**](TenantApi.md#getApiMailingListReportTenant) | **GET** /tenants/reports/apimailinglist | Api Mailing List Report |
+| [**getBureauUsageStatsTenant()**](TenantApi.md#getBureauUsageStatsTenant) | **GET** /tenants/{id}/bureau-usage-stats | Get UsageStats Report |
 | [**getEmployersTenant()**](TenantApi.md#getEmployersTenant) | **GET** /tenants/{id}/users/employers | Get Employers |
+| [**getPayrollSquadMembersTenant()**](TenantApi.md#getPayrollSquadMembersTenant) | **GET** /tenants/{id}/payrollsquads | Get Payroll Squad Members for Employer |
 | [**getPayrollSquadTenant()**](TenantApi.md#getPayrollSquadTenant) | **GET** /tenants/{id}/payrollsquad/{payrollSquadId} | Get Payroll Squad |
 | [**getPayrollSquadsTenant()**](TenantApi.md#getPayrollSquadsTenant) | **GET** /tenants/{id}/payrollsquad | Get Payroll Squads |
 | [**getPricingTableTenant()**](TenantApi.md#getPricingTableTenant) | **GET** /tenants/{id}/pricingtables/{pricingTableId} | Get PricingTable |
@@ -44,7 +46,6 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**setMonthlyMinimumTenant()**](TenantApi.md#setMonthlyMinimumTenant) | **PUT** /tenants/{id}/users/{userId}/monthlyminimum | Set Monthly Minimum |
 | [**setPricingTableIdTenant()**](TenantApi.md#setPricingTableIdTenant) | **PUT** /tenants/{id}/users/{userId}/pricingtable | Set User PricingTableId |
 | [**setTenantTenant()**](TenantApi.md#setTenantTenant) | **PUT** /tenants/{id}/users/{userId}/tenant | Set User Tenant |
-| [**setUserCanUseRefactoredAeRoutinesTenant()**](TenantApi.md#setUserCanUseRefactoredAeRoutinesTenant) | **PUT** /tenants/{id}/users/{userId}/refactoredaeroutine | Set CanUseRefactoredAeRoutines flag |
 | [**updateBillTenant()**](TenantApi.md#updateBillTenant) | **PUT** /tenants/{id}/bills/{year}/{month}/{billId} | Update Bill |
 | [**updateCssColorsTenant()**](TenantApi.md#updateCssColorsTenant) | **PUT** /tenants/{id}/css/colors | Update CSS Colors |
 | [**updateCssTenant()**](TenantApi.md#updateCssTenant) | **PUT** /tenants/{id}/css | Update CSS |
@@ -119,7 +120,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -444,7 +445,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -508,7 +509,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -570,7 +571,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -830,7 +831,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1151,6 +1152,74 @@ This endpoint does not need any parameter.
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getBureauUsageStatsTenant()`
+
+```php
+getBureauUsageStatsTenant($id, $fromDate, $toDate, $accept): \SynergiTech\Staffology\Model\ReportResponse
+```
+
+Get UsageStats Report
+
+Returns usage statistics data for all employers the logged in user has access to for the given date range.  If either of the dates are not provided then the values are defaulted to the first and last date of the previous calendar month.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\TenantApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$fromDate = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$toDate = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$accept = 'accept_example'; // string
+
+try {
+    $result = $apiInstance->getBureauUsageStatsTenant($id, $fromDate, $toDate, $accept);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TenantApi->getBureauUsageStatsTenant: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**|  | |
+| **fromDate** | **\DateTime**|  | [optional] |
+| **toDate** | **\DateTime**|  | [optional] |
+| **accept** | **string**|  | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\ReportResponse**](../Model/ReportResponse.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `text/csv`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getEmployersTenant()`
 
 ```php
@@ -1195,6 +1264,68 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| Current tenant id | |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\Item[]**](../Model/Item.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getPayrollSquadMembersTenant()`
+
+```php
+getPayrollSquadMembersTenant($id): \SynergiTech\Staffology\Model\Item[]
+```
+
+Get Payroll Squad Members for Employer
+
+Returns all Payroll Squad Members for the Employer
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\TenantApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | Current Employer id
+
+try {
+    $result = $apiInstance->getPayrollSquadMembersTenant($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TenantApi->getPayrollSquadMembersTenant: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| Current Employer id | |
 
 ### Return type
 
@@ -1782,7 +1913,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1846,7 +1977,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1909,7 +2040,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2039,7 +2170,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2492,7 +2623,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2629,71 +2760,6 @@ void (empty response body)
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `setUserCanUseRefactoredAeRoutinesTenant()`
-
-```php
-setUserCanUseRefactoredAeRoutinesTenant($id, $userId, $canUseRefactoredAeRoutines)
-```
-
-Set CanUseRefactoredAeRoutines flag
-
-Updates the CanUseRefactoredAeRoutines flag for a User
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure HTTP basic authorization: Basic
-$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
-              ->setUsername('YOUR_USERNAME')
-              ->setPassword('YOUR_PASSWORD');
-
-
-$apiInstance = new SynergiTech\Staffology\Api\TenantApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$id = 'id_example'; // string | The Id of the Tenant.
-$userId = 'userId_example'; // string | The Id of the User.
-$canUseRefactoredAeRoutines = True; // bool | The CanUseRefactoredAeRoutines flag for the User.
-
-try {
-    $apiInstance->setUserCanUseRefactoredAeRoutinesTenant($id, $userId, $canUseRefactoredAeRoutines);
-} catch (Exception $e) {
-    echo 'Exception when calling TenantApi->setUserCanUseRefactoredAeRoutinesTenant: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **id** | **string**| The Id of the Tenant. | |
-| **userId** | **string**| The Id of the User. | |
-| **canUseRefactoredAeRoutines** | **bool**| The CanUseRefactoredAeRoutines flag for the User. | [optional] |
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[Basic](../../README.md#Basic)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: Not defined
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
 ## `updateBillTenant()`
 
 ```php
@@ -2757,7 +2823,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2821,7 +2887,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2885,7 +2951,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3079,7 +3145,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3143,7 +3209,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3207,7 +3273,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3273,7 +3339,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
