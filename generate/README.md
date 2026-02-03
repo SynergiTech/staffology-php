@@ -12,5 +12,3 @@ docker run --rm -v "$(pwd):/local" openapitools/openapi-generator-cli generate \
     --global-property apiTests=false,modelTests=false \
     --output /local
 ```
-
-You will need to edit the README.md back to something which makes sense. You will also need to exclude the generate directory and find/replace `http://localhost` with `https://api.iplicit.com` and `new GuzzleHttp\Client()` with `config: $config`
