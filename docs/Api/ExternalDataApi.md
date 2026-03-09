@@ -6,6 +6,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | ------------- | ------------- | ------------- |
 | [**authorizeExternalData()**](ExternalDataApi.md#authorizeExternalData) | **GET** /employers/{employerId}/external-data/{id}/authorize | Get Authorization Url |
 | [**companiesExternalData()**](ExternalDataApi.md#companiesExternalData) | **GET** /employers/{employerId}/external-data/{id}/companies | List Companies |
+| [**createStackOneSessionTokenExternalData()**](ExternalDataApi.md#createStackOneSessionTokenExternalData) | **POST** /employers/{employerId}/external-data/create-stackone-session-token | Get StackOne session token |
 | [**disconnectExternalData()**](ExternalDataApi.md#disconnectExternalData) | **GET** /employers/{employerId}/external-data/{id}/disconnect | Disconnect |
 | [**employeeExternalData()**](ExternalDataApi.md#employeeExternalData) | **GET** /employers/{employerId}/external-data/{id}/employees/{employeeId} | Get Employee |
 | [**employeeLogsExternalData()**](ExternalDataApi.md#employeeLogsExternalData) | **GET** /employers/{employerId}/external-data/{id}/employees/{employeeId}/logs | Get Employee Logs |
@@ -153,6 +154,70 @@ try {
 ### Return type
 
 [**\SynergiTech\Staffology\Model\ExternalDataCompany[]**](../Model/ExternalDataCompany.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `createStackOneSessionTokenExternalData()`
+
+```php
+createStackOneSessionTokenExternalData($employerId, $categories): string
+```
+
+Get StackOne session token
+
+Return a session token from the StackOne client to connect to StackOne.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\ExternalDataApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The Id of the employer in the external data provider
+$categories = array('categories_example'); // string[] | A list of category for the premium connection
+
+try {
+    $result = $apiInstance->createStackOneSessionTokenExternalData($employerId, $categories);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ExternalDataApi->createStackOneSessionTokenExternalData: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The Id of the employer in the external data provider | |
+| **categories** | [**string[]**](../Model/string.md)| A list of category for the premium connection | [optional] |
+
+### Return type
+
+**string**
 
 ### Authorization
 
@@ -549,7 +614,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -833,7 +898,7 @@ try {
 ## `postPaymentsExternalData()`
 
 ```php
-postPaymentsExternalData($id, $employerId, $payPeriod, $periodNumber, $taxYear, $incEmployees, $incHmrc, $incPensions, $incAeos, $incDeductions, $force, $ordinal, $paymentDate): \SynergiTech\Staffology\Model\BankPaymentInstruction
+postPaymentsExternalData($id, $employerId, $payPeriod, $periodNumber, $taxYear, $incEmployees, $incHmrc, $incPensions, $incAeos, $incDeductions, $force, $ordinal, $paymentDate, $version): \SynergiTech\Staffology\Model\BankPaymentInstruction
 ```
 
 Post Payments
@@ -872,9 +937,10 @@ $incDeductions = True; // bool | Include any payment due to Deductions that are 
 $force = True; // bool | Set to true if you want to force the payments to be posted even if it already has been
 $ordinal = 1; // int
 $paymentDate = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Optional. If a value is provided then it'll be used in place of the payment date for the payment.
+$version = 56; // int | Will indicate what version of the payrun will be the source for the payments. If left empty, will post full pay run payments.
 
 try {
-    $result = $apiInstance->postPaymentsExternalData($id, $employerId, $payPeriod, $periodNumber, $taxYear, $incEmployees, $incHmrc, $incPensions, $incAeos, $incDeductions, $force, $ordinal, $paymentDate);
+    $result = $apiInstance->postPaymentsExternalData($id, $employerId, $payPeriod, $periodNumber, $taxYear, $incEmployees, $incHmrc, $incPensions, $incAeos, $incDeductions, $force, $ordinal, $paymentDate, $version);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ExternalDataApi->postPaymentsExternalData: ', $e->getMessage(), PHP_EOL;
@@ -898,6 +964,7 @@ try {
 | **force** | **bool**| Set to true if you want to force the payments to be posted even if it already has been | [optional] |
 | **ordinal** | **int**|  | [optional] [default to 1] |
 | **paymentDate** | **\DateTime**| Optional. If a value is provided then it&#39;ll be used in place of the payment date for the payment. | [optional] |
+| **version** | **int**| Will indicate what version of the payrun will be the source for the payments. If left empty, will post full pay run payments. | [optional] |
 
 ### Return type
 
@@ -1707,7 +1774,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1776,7 +1843,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2113,7 +2180,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

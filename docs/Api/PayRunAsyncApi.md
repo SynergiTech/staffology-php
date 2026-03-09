@@ -79,7 +79,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -156,7 +156,7 @@ void (empty response body)
 ## `queueDeletePayRunPayRunAsync()`
 
 ```php
-queueDeletePayRunPayRunAsync($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal)
+queueDeletePayRunPayRunAsync($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $version)
 ```
 
 Registers a request to delete a PayRun (beta)
@@ -187,9 +187,10 @@ $payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\Pay
 $periodNumber = 56; // int
 $taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
 $ordinal = 1; // int
+$version = 56; // int
 
 try {
-    $apiInstance->queueDeletePayRunPayRunAsync($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal);
+    $apiInstance->queueDeletePayRunPayRunAsync($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $version);
 } catch (Exception $e) {
     echo 'Exception when calling PayRunAsyncApi->queueDeletePayRunPayRunAsync: ', $e->getMessage(), PHP_EOL;
 }
@@ -204,6 +205,7 @@ try {
 | **periodNumber** | **int**|  | |
 | **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
 | **ordinal** | **int**|  | [optional] [default to 1] |
+| **version** | **int**|  | [optional] |
 
 ### Return type
 
@@ -225,7 +227,7 @@ void (empty response body)
 ## `queueUpdatePayRunPayRunAsync()`
 
 ```php
-queueUpdatePayRunPayRunAsync($employerId, $taxYear, $payPeriod, $periodNumber, $ordinal, $sendPayslipEmails, $payslipReleaseType, $payslipScheduledDateTime, $payRunStateChange): \SynergiTech\Staffology\Model\PayRun
+queueUpdatePayRunPayRunAsync($employerId, $taxYear, $payPeriod, $periodNumber, $ordinal, $sendPayslipEmails, $payslipReleaseType, $payslipScheduledDateTime, $version, $fpsLateReason, $payRunStateChange): \SynergiTech\Staffology\Model\PayRun
 ```
 
 Registers a request to update the PayRun (beta)
@@ -259,10 +261,12 @@ $ordinal = 1; // int
 $sendPayslipEmails = false; // bool
 $payslipReleaseType = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\PayslipReleaseType(); // \SynergiTech\Staffology\Model\PayslipReleaseType
 $payslipScheduledDateTime = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$version = 56; // int
+$fpsLateReason = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\FpsLateReason(); // \SynergiTech\Staffology\Model\FpsLateReason
 $payRunStateChange = new \SynergiTech\Staffology\Model\PayRunStateChange(); // \SynergiTech\Staffology\Model\PayRunStateChange
 
 try {
-    $result = $apiInstance->queueUpdatePayRunPayRunAsync($employerId, $taxYear, $payPeriod, $periodNumber, $ordinal, $sendPayslipEmails, $payslipReleaseType, $payslipScheduledDateTime, $payRunStateChange);
+    $result = $apiInstance->queueUpdatePayRunPayRunAsync($employerId, $taxYear, $payPeriod, $periodNumber, $ordinal, $sendPayslipEmails, $payslipReleaseType, $payslipScheduledDateTime, $version, $fpsLateReason, $payRunStateChange);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PayRunAsyncApi->queueUpdatePayRunPayRunAsync: ', $e->getMessage(), PHP_EOL;
@@ -281,6 +285,8 @@ try {
 | **sendPayslipEmails** | **bool**|  | [optional] [default to false] |
 | **payslipReleaseType** | [**\SynergiTech\Staffology\Model\PayslipReleaseType**](../Model/.md)|  | [optional] |
 | **payslipScheduledDateTime** | **\DateTime**|  | [optional] |
+| **version** | **int**|  | [optional] |
+| **fpsLateReason** | [**\SynergiTech\Staffology\Model\FpsLateReason**](../Model/.md)|  | [optional] |
 | **payRunStateChange** | [**\SynergiTech\Staffology\Model\PayRunStateChange**](../Model/PayRunStateChange.md)|  | [optional] |
 
 ### Return type
@@ -293,7 +299,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

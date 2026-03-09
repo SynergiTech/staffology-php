@@ -8,6 +8,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**createWithOptionalOrdinalPaySchedule()**](PayScheduleApi.md#createWithOptionalOrdinalPaySchedule) | **POST** /employers/{employerId}/schedules/{taxYear}/{payPeriod} | Create a PaySchedule (deprecated) |
 | [**deletePaySchedule()**](PayScheduleApi.md#deletePaySchedule) | **DELETE** /employers/{employerId}/schedules/{taxYear}/{payPeriod}/{ordinal} | Delete PaySchedule |
 | [**deleteWithOptionalOrdinalPaySchedule()**](PayScheduleApi.md#deleteWithOptionalOrdinalPaySchedule) | **DELETE** /employers/{employerId}/schedules/{taxYear}/{payPeriod} | Delete PaySchedule (deprecated) |
+| [**getAllForEmployerPaySchedule()**](PayScheduleApi.md#getAllForEmployerPaySchedule) | **GET** /employers/{employerId}/schedules/all | Get PaySchedules for Employer (for active tax years) |
 | [**getAllPaySchedule()**](PayScheduleApi.md#getAllPaySchedule) | **GET** /employers/{employerId}/schedules/{taxYear} | Get PaySchedules |
 | [**getPaySchedule()**](PayScheduleApi.md#getPaySchedule) | **GET** /employers/{employerId}/schedules/{taxYear}/{payPeriod}/{ordinal} | Get PaySchedule |
 | [**getPeriodsPaySchedule()**](PayScheduleApi.md#getPeriodsPaySchedule) | **GET** /employers/{employerId}/schedules/{taxYear}/{payPeriod}/{ordinal}/periods | Get PaySchedulePeriods |
@@ -79,7 +80,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -148,7 +149,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -284,6 +285,68 @@ void (empty response body)
 
 - **Content-Type**: Not defined
 - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getAllForEmployerPaySchedule()`
+
+```php
+getAllForEmployerPaySchedule($employerId): \SynergiTech\Staffology\Model\PaySchedule[]
+```
+
+Get PaySchedules for Employer (for active tax years)
+
+Get all PaySchedules for the given Employer.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\PayScheduleApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The Id of the Employer for which you want to get the PaySchedule
+
+try {
+    $result = $apiInstance->getAllForEmployerPaySchedule($employerId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PayScheduleApi->getAllForEmployerPaySchedule: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The Id of the Employer for which you want to get the PaySchedule | |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\PaySchedule[]**](../Model/PaySchedule.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -624,7 +687,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -694,7 +757,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -766,7 +829,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

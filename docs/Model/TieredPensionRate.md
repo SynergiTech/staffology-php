@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **string** |  | [optional]
 **description** | **string** |  | [optional]
+**name** | **string** |  | [optional]
 **rangeStart** | **float** |  | [optional]
 **rate** | **float** |  | [optional]
 

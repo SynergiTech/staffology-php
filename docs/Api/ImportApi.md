@@ -7,13 +7,17 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**createPaymentsCsvMappingImport()**](ImportApi.md#createPaymentsCsvMappingImport) | **POST** /employers/{employerId}/import/payments/mappings | Create PaymentsCsvMapping |
 | [**deletePaymentCsvMappingImport()**](ImportApi.md#deletePaymentCsvMappingImport) | **DELETE** /employers/{employerId}/import/payments/mappings/{id} | Delete PaymentsCsvMapping |
 | [**employeeImportCsvImport()**](ImportApi.md#employeeImportCsvImport) | **POST** /employers/{employerId}/import/employees/async | Import Employees Asynchronously (Beta) |
+| [**importBenefitsImport()**](ImportApi.md#importBenefitsImport) | **POST** /employers/{employerId}/import/benefits | Import Benefits |
 | [**importEmployeePayImport()**](ImportApi.md#importEmployeePayImport) | **POST** /employers/{employerId}/import/pay | Import Pay To Employee |
 | [**importLeaveImport()**](ImportApi.md#importLeaveImport) | **POST** /employers/{employerId}/import/leave | Import Leave Asynchronously |
+| [**importPayRunOverridesImport()**](ImportApi.md#importPayRunOverridesImport) | **POST** /employers/{employerId}/import/{taxYear}/{payPeriod}/{periodNumber}/{ordinal}/payrun-overrides | Import Pay Run Overrides |
+| [**importPaymentsImport()**](ImportApi.md#importPaymentsImport) | **POST** /employers/{employerId}/import/payments | Import Permanent Addition and Deductions Payments |
 | [**importPensionMembershipsImport()**](ImportApi.md#importPensionMembershipsImport) | **POST** /employers/{employerId}/import/pensionmemberships | Import PensionMemberships from csv file |
 | [**importRolesImport()**](ImportApi.md#importRolesImport) | **POST** /employers/{employerId}/import/import | Import EmployeeRoles from csv file |
 | [**listPaymentsCsvMappingsImport()**](ImportApi.md#listPaymentsCsvMappingsImport) | **GET** /employers/{employerId}/import/payments/mappings | List PaymentsCsvMappings |
 | [**paymentsCsvMappingCsvFileImport()**](ImportApi.md#paymentsCsvMappingCsvFileImport) | **GET** /employers/{employerId}/import/payments/mappings/{id}/csv | Get PaymentsCsvMapping CSV File |
 | [**paymentsCsvMappingImport()**](ImportApi.md#paymentsCsvMappingImport) | **GET** /employers/{employerId}/import/payments/mappings/{id} | Get PaymentsCsvMapping |
+| [**pensionImportCsvImport()**](ImportApi.md#pensionImportCsvImport) | **POST** /employers/{employerId}/import/pensionmemberships/async | Import PensionMemberships from csv file (async) |
 | [**updatePaymentsCsvMappingImport()**](ImportApi.md#updatePaymentsCsvMappingImport) | **PUT** /employers/{employerId}/import/payments/mappings/{id} | Update PaymentsCsvMapping |
 
 
@@ -73,7 +77,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -211,6 +215,70 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `importBenefitsImport()`
+
+```php
+importBenefitsImport($employerId, $contractBenefitImportRequest): \SynergiTech\Staffology\Model\ContractJobResponse
+```
+
+Import Benefits
+
+Allows the import of benefits asynchronously.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\ImportApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The employer id.
+$contractBenefitImportRequest = array(new \SynergiTech\Staffology\Model\ContractBenefitImportRequest()); // \SynergiTech\Staffology\Model\ContractBenefitImportRequest[] | The import benefit items.
+
+try {
+    $result = $apiInstance->importBenefitsImport($employerId, $contractBenefitImportRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ImportApi->importBenefitsImport: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The employer id. | |
+| **contractBenefitImportRequest** | [**\SynergiTech\Staffology\Model\ContractBenefitImportRequest[]**](../Model/ContractBenefitImportRequest.md)| The import benefit items. | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\ContractJobResponse**](../Model/ContractJobResponse.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `importEmployeePayImport()`
 
 ```php
@@ -275,7 +343,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -337,7 +405,145 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `importPayRunOverridesImport()`
+
+```php
+importPayRunOverridesImport($employerId, $taxYear, $payPeriod, $periodNumber, $ordinal, $contractPayRunOverridesImportRequest): \SynergiTech\Staffology\Model\ContractJobResponse
+```
+
+Import Pay Run Overrides
+
+Allows the import of payrun overrides asynchronously.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\ImportApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The employer id
+$taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear | The tax year for the pay run overrides import.
+$payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\PayPeriods(); // \SynergiTech\Staffology\Model\PayPeriods | The period number for the pay run overrides import.
+$periodNumber = 56; // int | The period number for the pay run overrides import.
+$ordinal = 56; // int | The ordinal for the pay run overrides import.
+$contractPayRunOverridesImportRequest = array(new \SynergiTech\Staffology\Model\ContractPayRunOverridesImportRequest()); // \SynergiTech\Staffology\Model\ContractPayRunOverridesImportRequest[] | The import payrun ovverides items.
+
+try {
+    $result = $apiInstance->importPayRunOverridesImport($employerId, $taxYear, $payPeriod, $periodNumber, $ordinal, $contractPayRunOverridesImportRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ImportApi->importPayRunOverridesImport: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The employer id | |
+| **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)| The tax year for the pay run overrides import. | |
+| **payPeriod** | [**\SynergiTech\Staffology\Model\PayPeriods**](../Model/.md)| The period number for the pay run overrides import. | |
+| **periodNumber** | **int**| The period number for the pay run overrides import. | |
+| **ordinal** | **int**| The ordinal for the pay run overrides import. | |
+| **contractPayRunOverridesImportRequest** | [**\SynergiTech\Staffology\Model\ContractPayRunOverridesImportRequest[]**](../Model/ContractPayRunOverridesImportRequest.md)| The import payrun ovverides items. | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\ContractJobResponse**](../Model/ContractJobResponse.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `importPaymentsImport()`
+
+```php
+importPaymentsImport($employerId, $updateOpenPayrun, $contractPaymentImportRequest): \SynergiTech\Staffology\Model\ContractJobResponse
+```
+
+Import Permanent Addition and Deductions Payments
+
+Allows the import of permanent addition and deductions payments asynchronously.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\ImportApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The employer id.
+$updateOpenPayrun = false; // bool | If set to true, and there are any open pay runs, the imported values will be applied to those pay runs.
+$contractPaymentImportRequest = array(new \SynergiTech\Staffology\Model\ContractPaymentImportRequest()); // \SynergiTech\Staffology\Model\ContractPaymentImportRequest[] | The import payment items.
+
+try {
+    $result = $apiInstance->importPaymentsImport($employerId, $updateOpenPayrun, $contractPaymentImportRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ImportApi->importPaymentsImport: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The employer id. | |
+| **updateOpenPayrun** | **bool**| If set to true, and there are any open pay runs, the imported values will be applied to those pay runs. | [optional] [default to false] |
+| **contractPaymentImportRequest** | [**\SynergiTech\Staffology\Model\ContractPaymentImportRequest[]**](../Model/ContractPaymentImportRequest.md)| The import payment items. | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\ContractJobResponse**](../Model/ContractJobResponse.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -670,6 +876,72 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `pensionImportCsvImport()`
+
+```php
+pensionImportCsvImport($employerId, $allowUpdates, $file): \SynergiTech\Staffology\Model\ContractJobResponse
+```
+
+Import PensionMemberships from csv file (async)
+
+Import Pension Memberships from a CSV file.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\ImportApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The employer id.
+$allowUpdates = false; // bool | If set to true, and if the pension membership matches an existing one, then that membership will be updated.
+$file = '/path/to/file.txt'; // \SplFileObject
+
+try {
+    $result = $apiInstance->pensionImportCsvImport($employerId, $allowUpdates, $file);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ImportApi->pensionImportCsvImport: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The employer id. | |
+| **allowUpdates** | **bool**| If set to true, and if the pension membership matches an existing one, then that membership will be updated. | [optional] [default to false] |
+| **file** | **\SplFileObject****\SplFileObject**|  | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\ContractJobResponse**](../Model/ContractJobResponse.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: `multipart/form-data`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `updatePaymentsCsvMappingImport()`
 
 ```php
@@ -729,7 +1001,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

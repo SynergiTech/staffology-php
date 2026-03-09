@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **employee** | [**\SynergiTech\Staffology\Model\Item**](Item.md) |  | [optional]
-**payrollCode** | **string** |  | [optional]
-**payCode** | **string** |  | [optional]
-**period** | **int** |  | [optional]
 **hours** | **float** |  | [optional]
+**payCode** | **string** |  | [optional]
+**payrollCode** | **string** |  | [optional]
+**period** | **int** |  | [optional]
 **rate** | **float** |  | [optional]
 **total** | **float** |  | [optional]
 

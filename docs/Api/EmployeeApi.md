@@ -14,9 +14,12 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**deleteMultipleEmployee()**](EmployeeApi.md#deleteMultipleEmployee) | **POST** /employers/{employerId}/employees/delete | Delete Employees |
 | [**deletePhotoEmployee()**](EmployeeApi.md#deletePhotoEmployee) | **DELETE** /employers/{employerId}/employees/{id}/photo | Delete Photo |
 | [**expiringRtwEmployee()**](EmployeeApi.md#expiringRtwEmployee) | **GET** /employers/{employerId}/employees/expiring-rtw | Expiring RightToWork |
+| [**fpsEmployeesEmployee()**](EmployeeApi.md#fpsEmployeesEmployee) | **POST** /employers/{employerId}/employees/list | Get list of FPS Employees for EYFPS for the given Ids |
 | [**getDepartmentMembershipsEmployee()**](EmployeeApi.md#getDepartmentMembershipsEmployee) | **GET** /employers/{employerId}/employees/{id}/departments | Get Employee Departments |
 | [**getEmployee()**](EmployeeApi.md#getEmployee) | **GET** /employers/{employerId}/employees/{id} | Get an Employee |
 | [**getEmployeeCostCentresEmployee()**](EmployeeApi.md#getEmployeeCostCentresEmployee) | **GET** /employers/{employerId}/employees/{id}/costcentres | Get Employee Cost Centres |
+| [**getEmployeeNavigationEmployee()**](EmployeeApi.md#getEmployeeNavigationEmployee) | **GET** /employers/{employerId}/employees/{id}/navigation | Get employee navigation details for a specific employee |
+| [**getEmployeesForSupplementaryPayRunEmployee()**](EmployeeApi.md#getEmployeesForSupplementaryPayRunEmployee) | **GET** /employers/{employerId}/employees/{ordinal}/{periodNumber}/{taxYear}/{payPeriod}/supplementary | Get List of Employees for Supplementary PayRun |
 | [**getEvcSettingsEmployee()**](EmployeeApi.md#getEvcSettingsEmployee) | **GET** /employers/{employerId}/employees/{id}/evcsettings | Get EvcSettings |
 | [**importCsvEmployee()**](EmployeeApi.md#importCsvEmployee) | **POST** /employers/{employerId}/employees/import | Import CSV |
 | [**indexEmployee()**](EmployeeApi.md#indexEmployee) | **GET** /employers/{employerId}/employees | List Employees |
@@ -157,7 +160,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -429,7 +432,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -553,7 +556,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -679,6 +682,68 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `fpsEmployeesEmployee()`
+
+```php
+fpsEmployeesEmployee($employerId, $requestBody): \SynergiTech\Staffology\Model\ContractEmployeeResponse[]
+```
+
+Get list of FPS Employees for EYFPS for the given Ids
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\EmployeeApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The Id of the Employer to which the Employee belongs.
+$requestBody = array('requestBody_example'); // string[] | List of Employee Ids
+
+try {
+    $result = $apiInstance->fpsEmployeesEmployee($employerId, $requestBody);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling EmployeeApi->fpsEmployeesEmployee: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The Id of the Employer to which the Employee belongs. | |
+| **requestBody** | [**string[]**](../Model/string.md)| List of Employee Ids | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\ContractEmployeeResponse[]**](../Model/ContractEmployeeResponse.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -857,6 +922,150 @@ try {
 ### Return type
 
 [**\SynergiTech\Staffology\Model\EmployeeCostCentre[]**](../Model/EmployeeCostCentre.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getEmployeeNavigationEmployee()`
+
+```php
+getEmployeeNavigationEmployee($employerId, $id, $employeeStatus, $deptCode, $sortBy, $sortDescending): \SynergiTech\Staffology\Model\ContractEmployeeNavigationResponse
+```
+
+Get employee navigation details for a specific employee
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\EmployeeApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The Id of the Employer to which the Employee belongs.
+$id = 'id_example'; // string | The Id of the Employee you want to retrieve.
+$employeeStatus = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\EmployeeStatus(); // \SynergiTech\Staffology\Model\EmployeeStatus | Restrict the results to employees with the given status
+$deptCode = 'deptCode_example'; // string | If specified then only employees assigned to this department code will be listed
+$sortBy = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\EmployeeSortBy(); // \SynergiTech\Staffology\Model\EmployeeSortBy | Specifies the field by which to sort the employees. Default is EmployeeSortBy.None.
+$sortDescending = false; // bool | Specifies whether the sorting should be in descending order. Default is false.
+
+try {
+    $result = $apiInstance->getEmployeeNavigationEmployee($employerId, $id, $employeeStatus, $deptCode, $sortBy, $sortDescending);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling EmployeeApi->getEmployeeNavigationEmployee: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The Id of the Employer to which the Employee belongs. | |
+| **id** | **string**| The Id of the Employee you want to retrieve. | |
+| **employeeStatus** | [**\SynergiTech\Staffology\Model\EmployeeStatus**](../Model/.md)| Restrict the results to employees with the given status | [optional] |
+| **deptCode** | **string**| If specified then only employees assigned to this department code will be listed | [optional] |
+| **sortBy** | [**\SynergiTech\Staffology\Model\EmployeeSortBy**](../Model/.md)| Specifies the field by which to sort the employees. Default is EmployeeSortBy.None. | [optional] |
+| **sortDescending** | **bool**| Specifies whether the sorting should be in descending order. Default is false. | [optional] [default to false] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\ContractEmployeeNavigationResponse**](../Model/ContractEmployeeNavigationResponse.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getEmployeesForSupplementaryPayRunEmployee()`
+
+```php
+getEmployeesForSupplementaryPayRunEmployee($employerId, $ordinal, $periodNumber, $taxYear, $payPeriod, $pageNum, $pageSize, $query): \SynergiTech\Staffology\Model\ContractEmployeeSupplementaryPayRunResponse
+```
+
+Get List of Employees for Supplementary PayRun
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\EmployeeApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The Id of the Employer.
+$ordinal = 56; // int | The Period for which you want to get the employees for Pay Run.
+$periodNumber = 56; // int | The Period for which you want to get the employees for Pay Run.
+$taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear | The TaxYear for which you want to get the employees for Pay Run.
+$payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\PayPeriods(); // \SynergiTech\Staffology\Model\PayPeriods | The Pay Period (i.e, Monthly, Weekly) for which you want to get employees for Pay Run.
+$pageNum = 56; // int | The page number.
+$pageSize = 56; // int | The number of items per page.
+$query = 'query_example'; // string | The option to filter on a search term.
+
+try {
+    $result = $apiInstance->getEmployeesForSupplementaryPayRunEmployee($employerId, $ordinal, $periodNumber, $taxYear, $payPeriod, $pageNum, $pageSize, $query);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling EmployeeApi->getEmployeesForSupplementaryPayRunEmployee: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The Id of the Employer. | |
+| **ordinal** | **int**| The Period for which you want to get the employees for Pay Run. | |
+| **periodNumber** | **int**| The Period for which you want to get the employees for Pay Run. | |
+| **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)| The TaxYear for which you want to get the employees for Pay Run. | |
+| **payPeriod** | [**\SynergiTech\Staffology\Model\PayPeriods**](../Model/.md)| The Pay Period (i.e, Monthly, Weekly) for which you want to get employees for Pay Run. | |
+| **pageNum** | **int**| The page number. | [optional] |
+| **pageSize** | **int**| The number of items per page. | [optional] |
+| **query** | **string**| The option to filter on a search term. | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\ContractEmployeeSupplementaryPayRunResponse**](../Model/ContractEmployeeSupplementaryPayRunResponse.md)
 
 ### Authorization
 
@@ -1201,7 +1410,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1461,7 +1670,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1655,7 +1864,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1719,7 +1928,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1784,7 +1993,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1848,7 +2057,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1912,7 +2121,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

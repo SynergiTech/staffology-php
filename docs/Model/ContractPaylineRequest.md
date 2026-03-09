@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**analysisCategoryCodeIds** | **string[]** | List of analysis category code unique ids. | [optional]
 **analysisCategoriesCodes** | [**\SynergiTech\Staffology\Model\ContractPaylineAnalysisCategoriesCodes[]**](ContractPaylineAnalysisCategoriesCodes.md) | List of analysis category ids and analysis category code ids. | [optional]
+**analysisCategoryCodeIds** | **string[]** | List of analysis category code unique ids. | [optional]
 **annualValue** | **float** | The original value from the PayLine before we modify it.  Currently only used when CalculationType is set to FixedAnnualAmount  so we can determine whether the payline value needs calculating or not.  To recalculate set to null with annual amount recorded in Value. | [optional]
 **autoAdjustForLeave** | **bool** | This sets whether the PayLine should be automatically adjusted or not for: Leave Entries; Starters/Leavers;  PayLine effectiveFrom and effectiveTo values falling midway through a PayRun. | [optional]
 **calculateAsWhenPaid** | **bool** | Indicates whether this pay line should be treated as When Paid rather than When Earned. | [optional]
@@ -38,8 +38,8 @@ Name | Type | Description | Notes
 **percentageOfEffectiveDays** | **float** | The percentage of working days the effective dates span for pro-rata values, calculated and set during each payrun. | [optional]
 **rate** | **float** | If the related PayCode has a MultiplierType other than None then this field will be used as the rate per day or hour. Otherwise it isn&#39;t used. | [optional]
 **roleId** | **string** | The employee role which is associated with this pay line.  If set to null, the pay line is not related with a role. | [optional]
-**spinePoint** | **string** | SpinePoint for imported pay lines | [optional]
 **spinalPointId** | **string** | The Id of the associated spinal point. | [optional]
+**spinePoint** | **string** | SpinePoint for imported pay lines | [optional]
 **tags** | **string[]** | Tags related to this line. | [optional]
 **targetNetToGrossValue** | **float** | The orginal net fixed addition amount that is considered to be a take home pay target. | [optional]
 **totalPaidDays** | **float** | The total paid days. | [optional]

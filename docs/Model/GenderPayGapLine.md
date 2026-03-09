@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**payrollCode** | **string** |  | [optional]
-**forename** | **string** |  | [optional]
-**surname** | **string** |  | [optional]
-**gender** | [**\SynergiTech\Staffology\Model\Gender**](Gender.md) |  | [optional]
-**fullPay** | **string** |  | [optional]
-**ordinaryPay** | **float** |  | [optional]
-**periodBonus** | **float** |  | [optional]
 **bonusRbp** | **float** |  | [optional]
-**weeklyHours** | **float** |  | [optional]
+**forename** | **string** |  | [optional]
+**fullPay** | **string** |  | [optional]
+**gender** | [**\SynergiTech\Staffology\Model\Gender**](Gender.md) |  | [optional]
 **hourlyRate** | **float** |  | [optional]
+**ordinaryPay** | **float** |  | [optional]
+**payrollCode** | **string** |  | [optional]
+**periodBonus** | **float** |  | [optional]
+**surname** | **string** |  | [optional]
+**weeklyHours** | **float** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

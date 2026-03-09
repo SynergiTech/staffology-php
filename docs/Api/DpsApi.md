@@ -10,6 +10,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**deleteDps()**](DpsApi.md#deleteDps) | **DELETE** /employers/{employerId}/dps/notices/{id} | Delete Notice |
 | [**getDps()**](DpsApi.md#getDps) | **GET** /employers/{employerId}/dps/notices/{id} | Get Notice |
 | [**getDpsSettingsDps()**](DpsApi.md#getDpsSettingsDps) | **GET** /employers/{employerId}/dps/settings | Get DPS Settings |
+| [**listEmployeeNoticesDps()**](DpsApi.md#listEmployeeNoticesDps) | **GET** /employers/{employerId}/dps/employeeNotices/{employeeId} | List Employee Notices |
 | [**listNoticesDps()**](DpsApi.md#listNoticesDps) | **GET** /employers/{employerId}/dps/notices | List Notices |
 | [**parseXmlDps()**](DpsApi.md#parseXmlDps) | **POST** /employers/{employerId}/dps/notices/xml | Parse notices from XML |
 | [**reapplyNoticesDps()**](DpsApi.md#reapplyNoticesDps) | **PUT** /employers/{employerId}/dps/reapply | Reapply DpsNotices |
@@ -388,6 +389,74 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `listEmployeeNoticesDps()`
+
+```php
+listEmployeeNoticesDps($employerId, $employeeId, $pageNum, $pageSize): \SynergiTech\Staffology\Model\Item[]
+```
+
+List Employee Notices
+
+Lists employee DPS Notices.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\DpsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string
+$employeeId = 'employeeId_example'; // string
+$pageNum = 56; // int
+$pageSize = 56; // int
+
+try {
+    $result = $apiInstance->listEmployeeNoticesDps($employerId, $employeeId, $pageNum, $pageSize);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DpsApi->listEmployeeNoticesDps: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**|  | |
+| **employeeId** | **string**|  | |
+| **pageNum** | **int**|  | [optional] |
+| **pageSize** | **int**|  | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\Item[]**](../Model/Item.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `listNoticesDps()`
 
 ```php
@@ -511,7 +580,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -639,7 +708,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
