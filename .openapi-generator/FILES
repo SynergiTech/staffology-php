@@ -5,6 +5,8 @@
 README.md
 composer.json
 docs/Api/AccountApi.md
+docs/Api/AeAssessmentApi.md
+docs/Api/AeEmployeeAssessmentApi.md
 docs/Api/AnalysisCategoryApi.md
 docs/Api/AttachmentOrderApi.md
 docs/Api/AuditApi.md
@@ -76,8 +78,17 @@ docs/Model/AdvancedVarianceReportReportResponse.md
 docs/Model/AeAction.md
 docs/Model/AeAssessment.md
 docs/Model/AeAssessmentAction.md
+docs/Model/AeEmployee.md
+docs/Model/AeEmployeeAssessment.md
 docs/Model/AeEmployeeState.md
 docs/Model/AeExclusionCode.md
+docs/Model/AeLetter.md
+docs/Model/AeLetterSentType.md
+docs/Model/AePension.md
+docs/Model/AePensionScheme.md
+docs/Model/AePeriod.md
+docs/Model/AeReason.md
+docs/Model/AeRole.md
 docs/Model/AeStatus.md
 docs/Model/AeStatutoryLetter.md
 docs/Model/AeUKWorker.md
@@ -156,6 +167,11 @@ docs/Model/ContractAddress.md
 docs/Model/ContractAeAssessmentAction.md
 docs/Model/ContractAeAssessmentRequest.md
 docs/Model/ContractAeAssessmentResponse.md
+docs/Model/ContractAeEmployeeAssessmentHistoryRequest.md
+docs/Model/ContractAeEmployeeAssessmentHistoryResponse.md
+docs/Model/ContractAeEmployeeAssessmentRequest.md
+docs/Model/ContractAeEmployeeAssessmentResponse.md
+docs/Model/ContractAeEmployeeLetterResponse.md
 docs/Model/ContractAllowanceGradesRequest.md
 docs/Model/ContractAllowanceGradesResponse.md
 docs/Model/ContractAllowanceGradesUpdateRequest.md
@@ -168,6 +184,9 @@ docs/Model/ContractAutoEnrolmentResponse.md
 docs/Model/ContractAutoEnrolmentSettingsRequest.md
 docs/Model/ContractAutoEnrolmentSettingsResponse.md
 docs/Model/ContractBankDetails.md
+docs/Model/ContractBenefitCarImportRequest.md
+docs/Model/ContractBenefitImportRequest.md
+docs/Model/ContractBenefitLoanImportRequest.md
 docs/Model/ContractCisDetailsRequest.md
 docs/Model/ContractCisDetailsResponse.md
 docs/Model/ContractCisPartnership.md
@@ -175,6 +194,7 @@ docs/Model/ContractCisSubContractor.md
 docs/Model/ContractCisSubContractorItem.md
 docs/Model/ContractCisVerificationDetailsRequest.md
 docs/Model/ContractCisVerificationDetailsResponse.md
+docs/Model/ContractCombinedPensionContributionsReportRequest.md
 docs/Model/ContractCostCentreJournalOverridesRequest.md
 docs/Model/ContractCostCentreJournalOverridesResponse.md
 docs/Model/ContractCostCentreJournalOverridesResponseItem.md
@@ -191,6 +211,7 @@ docs/Model/ContractDirectorshipDetails.md
 docs/Model/ContractEmployeeItem.md
 docs/Model/ContractEmployeeLeaveSettingsRequest.md
 docs/Model/ContractEmployeeLeaveSettingsResponse.md
+docs/Model/ContractEmployeeNavigationResponse.md
 docs/Model/ContractEmployeePaymentsReportRequest.md
 docs/Model/ContractEmployeeResponse.md
 docs/Model/ContractEmployeeRoleAnalysisCategoryCodeRequest.md
@@ -200,6 +221,7 @@ docs/Model/ContractEmployeeRoleResponse.md
 docs/Model/ContractEmployeeRoleWorkingPatternRequest.md
 docs/Model/ContractEmployeeRoleWorkingPatternResponse.md
 docs/Model/ContractEmployeeRoleWorkingPatternResponseItem.md
+docs/Model/ContractEmployeeSupplementaryPayRunResponse.md
 docs/Model/ContractEmployerBase.md
 docs/Model/ContractEmployerLeaveSettingsRequest.md
 docs/Model/ContractEmployerLeaveSettingsResponse.md
@@ -237,6 +259,7 @@ docs/Model/ContractNetOfOnCostsSimulationResponse.md
 docs/Model/ContractOverseasEmployerDetails.md
 docs/Model/ContractP11HistoryRequest.md
 docs/Model/ContractP11HistoryResponse.md
+docs/Model/ContractP45AvailabilityResponse.md
 docs/Model/ContractPartnerDetails.md
 docs/Model/ContractPayHistoryRequest.md
 docs/Model/ContractPayHistoryResponse.md
@@ -247,6 +270,8 @@ docs/Model/ContractPayOptionsBaseResponse.md
 docs/Model/ContractPayOptionsImportRequest.md
 docs/Model/ContractPayOptionsRequest.md
 docs/Model/ContractPayOptionsResponse.md
+docs/Model/ContractPayPeriodOrdinalSelection.md
+docs/Model/ContractPayRunOverridesImportRequest.md
 docs/Model/ContractPayRunResponseItem.md
 docs/Model/ContractPayRunStateHistoryResponse.md
 docs/Model/ContractPayScheduleByDateRangeRequest.md
@@ -259,6 +284,7 @@ docs/Model/ContractPaySpineResponse.md
 docs/Model/ContractPaySpineUpdateRequest.md
 docs/Model/ContractPaylineAnalysisCategoriesCodes.md
 docs/Model/ContractPaylineRequest.md
+docs/Model/ContractPaymentImportRequest.md
 docs/Model/ContractPayrollSquadEmployerRequest.md
 docs/Model/ContractPayrollSquadEmployerResponse.md
 docs/Model/ContractPayrollSquadMemberRequest.md
@@ -299,6 +325,7 @@ docs/Model/ContractRtiEmployeeAddress.md
 docs/Model/ContractRtiEmployeeName.md
 docs/Model/ContractRtiSubmissionSettingsRequest.md
 docs/Model/ContractRtiSubmissionSettingsResponse.md
+docs/Model/ContractSharedBankDetails.md
 docs/Model/ContractShiftWorkingPatternDayRequest.md
 docs/Model/ContractShiftWorkingPatternDayResponse.md
 docs/Model/ContractSpinalPointRequest.md
@@ -331,7 +358,12 @@ docs/Model/CostOfEmploymentReport.md
 docs/Model/CostOfEmploymentReportLine.md
 docs/Model/CostOfEmploymentReportReportResponse.md
 docs/Model/Country.md
+docs/Model/CountryCode.md
 docs/Model/CsvFileFormat.md
+docs/Model/CyclicReenrolmentReport.md
+docs/Model/CyclicReenrolmentReportGroup.md
+docs/Model/CyclicReenrolmentReportLine.md
+docs/Model/CyclicReenrolmentReportReportResponse.md
 docs/Model/DayOfWeek.md
 docs/Model/DaysBeforePayday.md
 docs/Model/DecimalDecimalBooleanPensionRuleValueTuple.md
@@ -353,11 +385,13 @@ docs/Model/EmployeeCostCentre.md
 docs/Model/EmployeeLeaveReport.md
 docs/Model/EmployeeLeaveReportLine.md
 docs/Model/EmployeeLeaveReportReportResponse.md
+docs/Model/EmployeeLoanExportReport.md
+docs/Model/EmployeeLoanExportReportLine.md
+docs/Model/EmployeeLoanExportReportReportResponse.md
 docs/Model/EmployeeNiYtdValues.md
 docs/Model/EmployeePayRunTotal.md
-docs/Model/EmployeePaymentsReport.md
 docs/Model/EmployeePaymentsReportLine.md
-docs/Model/EmployeePaymentsReportReportResponse.md
+docs/Model/EmployeePaymentsReportLineListReportResponse.md
 docs/Model/EmployeeRole.md
 docs/Model/EmployeeRoleAnalysisCategoryCode.md
 docs/Model/EmployeeRolePayItem.md
@@ -365,6 +399,7 @@ docs/Model/EmployeeRolePayOptions.md
 docs/Model/EmployeeSortBy.md
 docs/Model/EmployeeStatus.md
 docs/Model/EmployeeYtdValues.md
+docs/Model/EmployerBetaFeatures.md
 docs/Model/EmployerDefaults.md
 docs/Model/EmployerEmail.md
 docs/Model/EmployerEvcOptInHistory.md
@@ -482,6 +517,7 @@ docs/Model/LeaveAssumedPensionablePay.md
 docs/Model/LeaveCalculationType.md
 docs/Model/LeaveCustomPayment.md
 docs/Model/LeaveCustomProRataRule.md
+docs/Model/LeaveNotionalPayDetails.md
 docs/Model/LeavePayType.md
 docs/Model/LeaveProRataRule.md
 docs/Model/LeaveSettings.md
@@ -528,6 +564,7 @@ docs/Model/NicSummary.md
 docs/Model/NominalCodeMapping.md
 docs/Model/Note.md
 docs/Model/NoteType.md
+docs/Model/NotionalPayPeriodBreakdown.md
 docs/Model/Nvr.md
 docs/Model/NvrEmployee.md
 docs/Model/NvrEmployeeDetails.md
@@ -612,6 +649,7 @@ docs/Model/PayRun.md
 docs/Model/PayRunChanges.md
 docs/Model/PayRunCsvType.md
 docs/Model/PayRunEntry.md
+docs/Model/PayRunEntryNavigation.md
 docs/Model/PayRunEntrySortBy.md
 docs/Model/PayRunEntryWarningType.md
 docs/Model/PayRunJournal.md
@@ -669,6 +707,7 @@ docs/Model/PensionContributionLevelType.md
 docs/Model/PensionContributionsSubmission.md
 docs/Model/PensionCsvFormat.md
 docs/Model/PensionEndReason.md
+docs/Model/PensionInitialEnrolmentType.md
 docs/Model/PensionJoinReason.md
 docs/Model/PensionMembershipReportLine.md
 docs/Model/PensionMembershipsReport.md
@@ -683,10 +722,12 @@ docs/Model/PensionScheme.md
 docs/Model/PensionSchemeNominalCodeMapping.md
 docs/Model/PensionSchemeReportOptionsLgpsCivicaUpm.md
 docs/Model/PensionSchemeReportOptionsLgpsIConnect.md
+docs/Model/PensionSingleEmploymentRelationship.md
 docs/Model/PensionSummary.md
 docs/Model/PensionSummaryCostBreakdown.md
 docs/Model/PensionablePayDefinition.md
 docs/Model/PensionerPayroll.md
+docs/Model/PercentOfPayBand.md
 docs/Model/PeriodValue.md
 docs/Model/PeriodValuePeriodValues.md
 docs/Model/PersonalDetails.md
@@ -696,6 +737,7 @@ docs/Model/ProRataRule.md
 docs/Model/ProcessingNote.md
 docs/Model/ProcessingNoteStatus.md
 docs/Model/RecoverableAmounts.md
+docs/Model/ReenrolmentStatus.md
 docs/Model/Report.md
 docs/Model/ReportCustomCssOption.md
 docs/Model/ReportFormat.md
@@ -739,6 +781,7 @@ docs/Model/StringStringKeyValuePair.md
 docs/Model/StudentLoan.md
 docs/Model/StudentLoanRecovered.md
 docs/Model/SubmissionStatus.md
+docs/Model/SupplementaryPayRunDetails.md
 docs/Model/Tag.md
 docs/Model/TaxAndNi.md
 docs/Model/TaxBracket.md
@@ -771,6 +814,7 @@ docs/Model/User.md
 docs/Model/UserAuthorization.md
 docs/Model/UserCategory.md
 docs/Model/UserDisplayPreferences.md
+docs/Model/UserEmployer.md
 docs/Model/UserIndustry.md
 docs/Model/UserJobType.md
 docs/Model/UserRole.md
@@ -799,6 +843,8 @@ docs/Model/ZeroPaidFilter.md
 git_push.sh
 phpunit.xml.dist
 src/Api/AccountApi.php
+src/Api/AeAssessmentApi.php
+src/Api/AeEmployeeAssessmentApi.php
 src/Api/AnalysisCategoryApi.php
 src/Api/AttachmentOrderApi.php
 src/Api/AuditApi.php
@@ -865,6 +911,7 @@ src/Api/WebhookApi.php
 src/Api/WorkingPatternApi.php
 src/ApiException.php
 src/Configuration.php
+src/FormDataProcessor.php
 src/HeaderSelector.php
 src/Model/Address.php
 src/Model/AdvancedVarianceReport.php
@@ -873,8 +920,17 @@ src/Model/AdvancedVarianceReportReportResponse.php
 src/Model/AeAction.php
 src/Model/AeAssessment.php
 src/Model/AeAssessmentAction.php
+src/Model/AeEmployee.php
+src/Model/AeEmployeeAssessment.php
 src/Model/AeEmployeeState.php
 src/Model/AeExclusionCode.php
+src/Model/AeLetter.php
+src/Model/AeLetterSentType.php
+src/Model/AePension.php
+src/Model/AePensionScheme.php
+src/Model/AePeriod.php
+src/Model/AeReason.php
+src/Model/AeRole.php
 src/Model/AeStatus.php
 src/Model/AeStatutoryLetter.php
 src/Model/AeUKWorker.php
@@ -953,6 +1009,11 @@ src/Model/ContractAddress.php
 src/Model/ContractAeAssessmentAction.php
 src/Model/ContractAeAssessmentRequest.php
 src/Model/ContractAeAssessmentResponse.php
+src/Model/ContractAeEmployeeAssessmentHistoryRequest.php
+src/Model/ContractAeEmployeeAssessmentHistoryResponse.php
+src/Model/ContractAeEmployeeAssessmentRequest.php
+src/Model/ContractAeEmployeeAssessmentResponse.php
+src/Model/ContractAeEmployeeLetterResponse.php
 src/Model/ContractAllowanceGradesRequest.php
 src/Model/ContractAllowanceGradesResponse.php
 src/Model/ContractAllowanceGradesUpdateRequest.php
@@ -965,6 +1026,9 @@ src/Model/ContractAutoEnrolmentResponse.php
 src/Model/ContractAutoEnrolmentSettingsRequest.php
 src/Model/ContractAutoEnrolmentSettingsResponse.php
 src/Model/ContractBankDetails.php
+src/Model/ContractBenefitCarImportRequest.php
+src/Model/ContractBenefitImportRequest.php
+src/Model/ContractBenefitLoanImportRequest.php
 src/Model/ContractCisDetailsRequest.php
 src/Model/ContractCisDetailsResponse.php
 src/Model/ContractCisPartnership.php
@@ -972,6 +1036,7 @@ src/Model/ContractCisSubContractor.php
 src/Model/ContractCisSubContractorItem.php
 src/Model/ContractCisVerificationDetailsRequest.php
 src/Model/ContractCisVerificationDetailsResponse.php
+src/Model/ContractCombinedPensionContributionsReportRequest.php
 src/Model/ContractCostCentreJournalOverridesRequest.php
 src/Model/ContractCostCentreJournalOverridesResponse.php
 src/Model/ContractCostCentreJournalOverridesResponseItem.php
@@ -988,6 +1053,7 @@ src/Model/ContractDirectorshipDetails.php
 src/Model/ContractEmployeeItem.php
 src/Model/ContractEmployeeLeaveSettingsRequest.php
 src/Model/ContractEmployeeLeaveSettingsResponse.php
+src/Model/ContractEmployeeNavigationResponse.php
 src/Model/ContractEmployeePaymentsReportRequest.php
 src/Model/ContractEmployeeResponse.php
 src/Model/ContractEmployeeRoleAnalysisCategoryCodeRequest.php
@@ -997,6 +1063,7 @@ src/Model/ContractEmployeeRoleResponse.php
 src/Model/ContractEmployeeRoleWorkingPatternRequest.php
 src/Model/ContractEmployeeRoleWorkingPatternResponse.php
 src/Model/ContractEmployeeRoleWorkingPatternResponseItem.php
+src/Model/ContractEmployeeSupplementaryPayRunResponse.php
 src/Model/ContractEmployerBase.php
 src/Model/ContractEmployerLeaveSettingsRequest.php
 src/Model/ContractEmployerLeaveSettingsResponse.php
@@ -1034,6 +1101,7 @@ src/Model/ContractNetOfOnCostsSimulationResponse.php
 src/Model/ContractOverseasEmployerDetails.php
 src/Model/ContractP11HistoryRequest.php
 src/Model/ContractP11HistoryResponse.php
+src/Model/ContractP45AvailabilityResponse.php
 src/Model/ContractPartnerDetails.php
 src/Model/ContractPayHistoryRequest.php
 src/Model/ContractPayHistoryResponse.php
@@ -1044,6 +1112,8 @@ src/Model/ContractPayOptionsBaseResponse.php
 src/Model/ContractPayOptionsImportRequest.php
 src/Model/ContractPayOptionsRequest.php
 src/Model/ContractPayOptionsResponse.php
+src/Model/ContractPayPeriodOrdinalSelection.php
+src/Model/ContractPayRunOverridesImportRequest.php
 src/Model/ContractPayRunResponseItem.php
 src/Model/ContractPayRunStateHistoryResponse.php
 src/Model/ContractPayScheduleByDateRangeRequest.php
@@ -1056,6 +1126,7 @@ src/Model/ContractPaySpineResponse.php
 src/Model/ContractPaySpineUpdateRequest.php
 src/Model/ContractPaylineAnalysisCategoriesCodes.php
 src/Model/ContractPaylineRequest0.php
+src/Model/ContractPaymentImportRequest.php
 src/Model/ContractPayrollSquadEmployerRequest.php
 src/Model/ContractPayrollSquadEmployerResponse.php
 src/Model/ContractPayrollSquadMemberRequest.php
@@ -1096,6 +1167,7 @@ src/Model/ContractRtiEmployeeAddress.php
 src/Model/ContractRtiEmployeeName.php
 src/Model/ContractRtiSubmissionSettingsRequest.php
 src/Model/ContractRtiSubmissionSettingsResponse.php
+src/Model/ContractSharedBankDetails.php
 src/Model/ContractShiftWorkingPatternDayRequest.php
 src/Model/ContractShiftWorkingPatternDayResponse.php
 src/Model/ContractSpinalPointRequest.php
@@ -1128,7 +1200,12 @@ src/Model/CostOfEmploymentReport.php
 src/Model/CostOfEmploymentReportLine.php
 src/Model/CostOfEmploymentReportReportResponse.php
 src/Model/Country.php
+src/Model/CountryCode.php
 src/Model/CsvFileFormat.php
+src/Model/CyclicReenrolmentReport.php
+src/Model/CyclicReenrolmentReportGroup.php
+src/Model/CyclicReenrolmentReportLine.php
+src/Model/CyclicReenrolmentReportReportResponse.php
 src/Model/DayOfWeek.php
 src/Model/DaysBeforePayday.php
 src/Model/DecimalDecimalBooleanPensionRuleValueTuple.php
@@ -1150,11 +1227,13 @@ src/Model/EmployeeCostCentre.php
 src/Model/EmployeeLeaveReport.php
 src/Model/EmployeeLeaveReportLine.php
 src/Model/EmployeeLeaveReportReportResponse.php
+src/Model/EmployeeLoanExportReport.php
+src/Model/EmployeeLoanExportReportLine.php
+src/Model/EmployeeLoanExportReportReportResponse.php
 src/Model/EmployeeNiYtdValues.php
 src/Model/EmployeePayRunTotal.php
-src/Model/EmployeePaymentsReport.php
 src/Model/EmployeePaymentsReportLine.php
-src/Model/EmployeePaymentsReportReportResponse.php
+src/Model/EmployeePaymentsReportLineListReportResponse.php
 src/Model/EmployeeRole.php
 src/Model/EmployeeRoleAnalysisCategoryCode.php
 src/Model/EmployeeRolePayItem.php
@@ -1162,6 +1241,7 @@ src/Model/EmployeeRolePayOptions.php
 src/Model/EmployeeSortBy.php
 src/Model/EmployeeStatus.php
 src/Model/EmployeeYtdValues.php
+src/Model/EmployerBetaFeatures.php
 src/Model/EmployerDefaults.php
 src/Model/EmployerEmail.php
 src/Model/EmployerEvcOptInHistory.php
@@ -1279,6 +1359,7 @@ src/Model/LeaveAssumedPensionablePay.php
 src/Model/LeaveCalculationType.php
 src/Model/LeaveCustomPayment.php
 src/Model/LeaveCustomProRataRule.php
+src/Model/LeaveNotionalPayDetails.php
 src/Model/LeavePayType.php
 src/Model/LeaveProRataRule.php
 src/Model/LeaveSettings.php
@@ -1326,6 +1407,7 @@ src/Model/NicSummary.php
 src/Model/NominalCodeMapping.php
 src/Model/Note.php
 src/Model/NoteType.php
+src/Model/NotionalPayPeriodBreakdown.php
 src/Model/Nvr.php
 src/Model/NvrEmployee.php
 src/Model/NvrEmployeeDetails.php
@@ -1410,6 +1492,7 @@ src/Model/PayRun.php
 src/Model/PayRunChanges.php
 src/Model/PayRunCsvType.php
 src/Model/PayRunEntry.php
+src/Model/PayRunEntryNavigation.php
 src/Model/PayRunEntrySortBy.php
 src/Model/PayRunEntryWarningType.php
 src/Model/PayRunJournal.php
@@ -1467,6 +1550,7 @@ src/Model/PensionContributionLevelType.php
 src/Model/PensionContributionsSubmission.php
 src/Model/PensionCsvFormat.php
 src/Model/PensionEndReason.php
+src/Model/PensionInitialEnrolmentType.php
 src/Model/PensionJoinReason.php
 src/Model/PensionMembershipReportLine.php
 src/Model/PensionMembershipsReport.php
@@ -1481,10 +1565,12 @@ src/Model/PensionScheme.php
 src/Model/PensionSchemeNominalCodeMapping.php
 src/Model/PensionSchemeReportOptionsLgpsCivicaUpm.php
 src/Model/PensionSchemeReportOptionsLgpsIConnect.php
+src/Model/PensionSingleEmploymentRelationship.php
 src/Model/PensionSummary.php
 src/Model/PensionSummaryCostBreakdown.php
 src/Model/PensionablePayDefinition.php
 src/Model/PensionerPayroll.php
+src/Model/PercentOfPayBand.php
 src/Model/PeriodValue.php
 src/Model/PeriodValuePeriodValues.php
 src/Model/PersonalDetails.php
@@ -1494,6 +1580,7 @@ src/Model/ProRataRule.php
 src/Model/ProcessingNote.php
 src/Model/ProcessingNoteStatus.php
 src/Model/RecoverableAmounts.php
+src/Model/ReenrolmentStatus.php
 src/Model/Report.php
 src/Model/ReportCustomCssOption.php
 src/Model/ReportFormat.php
@@ -1537,6 +1624,7 @@ src/Model/StringStringKeyValuePair.php
 src/Model/StudentLoan.php
 src/Model/StudentLoanRecovered.php
 src/Model/SubmissionStatus.php
+src/Model/SupplementaryPayRunDetails.php
 src/Model/Tag.php
 src/Model/TaxAndNi.php
 src/Model/TaxBracket.php
@@ -1569,6 +1657,7 @@ src/Model/User.php
 src/Model/UserAuthorization.php
 src/Model/UserCategory.php
 src/Model/UserDisplayPreferences.php
+src/Model/UserEmployer.php
 src/Model/UserIndustry.php
 src/Model/UserJobType.php
 src/Model/UserRole.php

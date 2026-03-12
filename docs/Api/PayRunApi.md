@@ -9,10 +9,14 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**calculateAverageHolidayPayPayRun()**](PayRunApi.md#calculateAverageHolidayPayPayRun) | **GET** /employers/{employerId}/payrun/employees/{employeeId}/averageholidaypayrate | Calculate Average Holiday Pay Rate |
 | [**changesForPayRunEntryPayRun()**](PayRunApi.md#changesForPayRunEntryPayRun) | **GET** /employers/{employerId}/payrun/{taxYear}/{payPeriod}/{periodNumber}/{id}/changes | List PayRun Changes for PayRunEntry |
 | [**changesPayRun()**](PayRunApi.md#changesPayRun) | **GET** /employers/{employerId}/payrun/{taxYear}/{payPeriod}/{periodNumber}/changes | List PayRun Changes |
+| [**checkIfFPSLateReasonApplicablePayRun()**](PayRunApi.md#checkIfFPSLateReasonApplicablePayRun) | **GET** /employers/{employerId}/payrun/check-if-fps-late-reason-applicable | Check if the FPS late reason is applicable |
 | [**createNextPayRunPayRun()**](PayRunApi.md#createNextPayRunPayRun) | **POST** /employers/{employerId}/payrun/{taxYear}/{payPeriod} | Starts the next PayRun |
+| [**createSupplementaryPayRunPayRun()**](PayRunApi.md#createSupplementaryPayRunPayRun) | **POST** /employers/{employerId}/payrun/{taxYear}/{payPeriod}/supplementary | Creates a supplementary PayRun |
 | [**deletePayRun()**](PayRunApi.md#deletePayRun) | **DELETE** /employers/{employerId}/payrun/{taxYear}/{payPeriod}/{periodNumber} | Delete a PayRun |
 | [**emailMultipleP45sPayRun()**](PayRunApi.md#emailMultipleP45sPayRun) | **GET** /employers/{employerId}/payrun/{taxYear}/{payPeriod}/{periodNumber}/p45/email | (Re)send P45 Emails |
 | [**finalisePayRunPayRun()**](PayRunApi.md#finalisePayRunPayRun) | **POST** /employers/{employerId}/payrun/{taxYear}/{payPeriod}/{periodNumber}/finalise | Finalise a PayRun (deprecated) |
+| [**getOpenPayrunsPayRun()**](PayRunApi.md#getOpenPayrunsPayRun) | **GET** /open | Get list of open payruns |
+| [**getPayRunEntryNavigationPayRun()**](PayRunApi.md#getPayRunEntryNavigationPayRun) | **GET** /employers/{employerId}/payrun/navigation/{payRunEntryId} | Get PayRunEntryNavigation for a specific PayRunEntry |
 | [**getPayRunEntryPayRun()**](PayRunApi.md#getPayRunEntryPayRun) | **GET** /employers/{employerId}/payrun/{taxYear}/{payPeriod}/{periodNumber}/{id} | Get a PayRunEntry |
 | [**getPayRunEventsPayRun()**](PayRunApi.md#getPayRunEventsPayRun) | **GET** /employers/{employerId}/payrun/{taxYear}/{payPeriod}/{periodNumber}/events | Get PayPeriodEvents |
 | [**getPayRunJournalPayRun()**](PayRunApi.md#getPayRunJournalPayRun) | **GET** /employers/{employerId}/payrun/{taxYear}/{payPeriod}/{periodNumber}/journal | Get Journal for PayRun |
@@ -104,7 +108,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -184,7 +188,7 @@ try {
 ## `calculateAverageHolidayPayPayRun()`
 
 ```php
-calculateAverageHolidayPayPayRun($employerId, $employeeId, $startDate): float
+calculateAverageHolidayPayPayRun($employerId, $employeeId, $startDate, $isDaily): float
 ```
 
 Calculate Average Holiday Pay Rate
@@ -213,9 +217,10 @@ $apiInstance = new SynergiTech\Staffology\Api\PayRunApi(
 $employerId = 'employerId_example'; // string | The Id of the Employer to which the Employee belongs
 $employeeId = 'employeeId_example'; // string | The Id of the Employee
 $startDate = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | The date we used to calculate average holiday pay from
+$isDaily = false; // bool | If set to true, will calculate based on days otherwise will calculate based on hours
 
 try {
-    $result = $apiInstance->calculateAverageHolidayPayPayRun($employerId, $employeeId, $startDate);
+    $result = $apiInstance->calculateAverageHolidayPayPayRun($employerId, $employeeId, $startDate, $isDaily);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PayRunApi->calculateAverageHolidayPayPayRun: ', $e->getMessage(), PHP_EOL;
@@ -229,6 +234,7 @@ try {
 | **employerId** | **string**| The Id of the Employer to which the Employee belongs | |
 | **employeeId** | **string**| The Id of the Employee | |
 | **startDate** | **\DateTime**| The date we used to calculate average holiday pay from | |
+| **isDaily** | **bool**| If set to true, will calculate based on days otherwise will calculate based on hours | [optional] [default to false] |
 
 ### Return type
 
@@ -250,7 +256,7 @@ try {
 ## `changesForPayRunEntryPayRun()`
 
 ```php
-changesForPayRunEntryPayRun($employerId, $id, $payPeriod, $periodNumber, $taxYear, $ordinal, $significantChangesOnly): \SynergiTech\Staffology\Model\ChangeSummary[]
+changesForPayRunEntryPayRun($employerId, $id, $payPeriod, $periodNumber, $taxYear, $ordinal, $significantChangesOnly, $version): \SynergiTech\Staffology\Model\ChangeSummary[]
 ```
 
 List PayRun Changes for PayRunEntry
@@ -283,9 +289,10 @@ $periodNumber = 56; // int
 $taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
 $ordinal = 1; // int
 $significantChangesOnly = false; // bool
+$version = 56; // int
 
 try {
-    $result = $apiInstance->changesForPayRunEntryPayRun($employerId, $id, $payPeriod, $periodNumber, $taxYear, $ordinal, $significantChangesOnly);
+    $result = $apiInstance->changesForPayRunEntryPayRun($employerId, $id, $payPeriod, $periodNumber, $taxYear, $ordinal, $significantChangesOnly, $version);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PayRunApi->changesForPayRunEntryPayRun: ', $e->getMessage(), PHP_EOL;
@@ -303,6 +310,7 @@ try {
 | **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
 | **ordinal** | **int**|  | [optional] [default to 1] |
 | **significantChangesOnly** | **bool**|  | [optional] [default to false] |
+| **version** | **int**|  | [optional] |
 
 ### Return type
 
@@ -324,7 +332,7 @@ try {
 ## `changesPayRun()`
 
 ```php
-changesPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal): \SynergiTech\Staffology\Model\PayRunChanges
+changesPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $version): \SynergiTech\Staffology\Model\PayRunChanges
 ```
 
 List PayRun Changes
@@ -355,9 +363,10 @@ $payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\Pay
 $periodNumber = 56; // int
 $taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
 $ordinal = 1; // int
+$version = 56; // int
 
 try {
-    $result = $apiInstance->changesPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal);
+    $result = $apiInstance->changesPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $version);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PayRunApi->changesPayRun: ', $e->getMessage(), PHP_EOL;
@@ -373,10 +382,81 @@ try {
 | **periodNumber** | **int**|  | |
 | **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
 | **ordinal** | **int**|  | [optional] [default to 1] |
+| **version** | **int**|  | [optional] |
 
 ### Return type
 
 [**\SynergiTech\Staffology\Model\PayRunChanges**](../Model/PayRunChanges.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `checkIfFPSLateReasonApplicablePayRun()`
+
+```php
+checkIfFPSLateReasonApplicablePayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal): bool
+```
+
+Check if the FPS late reason is applicable
+
+Determines if the FPS late reason is applicable for the given pay period based on employer settings and the provided tax year.  The check is only performed if AutoSubmitFPS is enabled for the employer.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\PayRunApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The ID of the employer.
+$payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\PayPeriods(); // \SynergiTech\Staffology\Model\PayPeriods | The pay period (e.g., Monthly, Weekly) for which you want to check if the FPS late reason is applicable.
+$periodNumber = 56; // int | The period number (e.g., Tax Month, Tax Week) for which you want to check if the FPS late reason is applicable.
+$taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear | The tax year for which you want to check if the FPS late reason is applicable.
+$ordinal = 1; // int | Indicates whether it is the first, second, third, etc., pay schedule for the given pay period.
+
+try {
+    $result = $apiInstance->checkIfFPSLateReasonApplicablePayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PayRunApi->checkIfFPSLateReasonApplicablePayRun: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The ID of the employer. | |
+| **payPeriod** | [**\SynergiTech\Staffology\Model\PayPeriods**](../Model/.md)| The pay period (e.g., Monthly, Weekly) for which you want to check if the FPS late reason is applicable. | [optional] |
+| **periodNumber** | **int**| The period number (e.g., Tax Month, Tax Week) for which you want to check if the FPS late reason is applicable. | [optional] |
+| **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)| The tax year for which you want to check if the FPS late reason is applicable. | [optional] |
+| **ordinal** | **int**| Indicates whether it is the first, second, third, etc., pay schedule for the given pay period. | [optional] [default to 1] |
+
+### Return type
+
+**bool**
 
 ### Authorization
 
@@ -459,10 +539,80 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `createSupplementaryPayRunPayRun()`
+
+```php
+createSupplementaryPayRunPayRun($employerId, $payPeriod, $taxYear, $ordinal, $supplementaryPayRunDetails): \SynergiTech\Staffology\Model\PayRun
+```
+
+Creates a supplementary PayRun
+
+Creates a supplementary PayRun and returns a 201 if successful
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\PayRunApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string
+$payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\PayPeriods(); // \SynergiTech\Staffology\Model\PayPeriods
+$taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
+$ordinal = 1; // int
+$supplementaryPayRunDetails = new \SynergiTech\Staffology\Model\SupplementaryPayRunDetails(); // \SynergiTech\Staffology\Model\SupplementaryPayRunDetails
+
+try {
+    $result = $apiInstance->createSupplementaryPayRunPayRun($employerId, $payPeriod, $taxYear, $ordinal, $supplementaryPayRunDetails);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PayRunApi->createSupplementaryPayRunPayRun: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**|  | |
+| **payPeriod** | [**\SynergiTech\Staffology\Model\PayPeriods**](../Model/.md)|  | |
+| **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
+| **ordinal** | **int**|  | [optional] [default to 1] |
+| **supplementaryPayRunDetails** | [**\SynergiTech\Staffology\Model\SupplementaryPayRunDetails**](../Model/SupplementaryPayRunDetails.md)|  | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\PayRun**](../Model/PayRun.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `deletePayRun()`
 
 ```php
-deletePayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal)
+deletePayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $version)
 ```
 
 Delete a PayRun
@@ -491,9 +641,10 @@ $payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\Pay
 $periodNumber = 56; // int
 $taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
 $ordinal = 1; // int
+$version = 56; // int
 
 try {
-    $apiInstance->deletePayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal);
+    $apiInstance->deletePayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $version);
 } catch (Exception $e) {
     echo 'Exception when calling PayRunApi->deletePayRun: ', $e->getMessage(), PHP_EOL;
 }
@@ -508,6 +659,7 @@ try {
 | **periodNumber** | **int**|  | |
 | **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
 | **ordinal** | **int**|  | [optional] [default to 1] |
+| **version** | **int**|  | [optional] |
 
 ### Return type
 
@@ -596,7 +748,7 @@ void (empty response body)
 ## `finalisePayRunPayRun()`
 
 ```php
-finalisePayRunPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $requestBody): bool
+finalisePayRunPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $version, $requestBody): bool
 ```
 
 Finalise a PayRun (deprecated)
@@ -627,10 +779,11 @@ $payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\Pay
 $periodNumber = 56; // int
 $taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
 $ordinal = 1; // int
+$version = 56; // int
 $requestBody = NULL; // array<string,mixed>
 
 try {
-    $result = $apiInstance->finalisePayRunPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $requestBody);
+    $result = $apiInstance->finalisePayRunPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $version, $requestBody);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PayRunApi->finalisePayRunPayRun: ', $e->getMessage(), PHP_EOL;
@@ -646,6 +799,7 @@ try {
 | **periodNumber** | **int**|  | |
 | **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
 | **ordinal** | **int**|  | [optional] [default to 1] |
+| **version** | **int**|  | [optional] |
 | **requestBody** | [**array<string,mixed>**](../Model/mixed.md)|  | [optional] |
 
 ### Return type
@@ -658,7 +812,145 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getOpenPayrunsPayRun()`
+
+```php
+getOpenPayrunsPayRun($employerId): \SynergiTech\Staffology\Model\PayRun[]
+```
+
+Get list of open payruns
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\PayRunApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string
+
+try {
+    $result = $apiInstance->getOpenPayrunsPayRun($employerId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PayRunApi->getOpenPayrunsPayRun: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**|  | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\PayRun[]**](../Model/PayRun.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getPayRunEntryNavigationPayRun()`
+
+```php
+getPayRunEntryNavigationPayRun($employerId, $payRunEntryId, $searchTerm, $zeroPaid, $departmentCode, $startersLeavers, $sortBy, $sortDescending, $rolledBackOnly): \SynergiTech\Staffology\Model\PayRunEntryNavigation
+```
+
+Get PayRunEntryNavigation for a specific PayRunEntry
+
+Gets PayRunEntryNavigation details for a specific payrunentry within a pay run context,   providing previous/next payrunentry navigation based on the pay run's employee list filtered by the specified criteria.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\PayRunApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The ID of the employer.
+$payRunEntryId = 'payRunEntryId_example'; // string | The unique identifier of the payrunentry for which to build navigation context.
+$searchTerm = 'searchTerm_example'; // string | An optional search term to filter employees.
+$zeroPaid = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\ZeroPaidFilter(); // \SynergiTech\Staffology\Model\ZeroPaidFilter | The option to filter pay run entries by negative paid, zero paid, and non-zero paid.
+$departmentCode = 'departmentCode_example'; // string | The option to filter on department code.
+$startersLeavers = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\StartersLeaversFilter(); // \SynergiTech\Staffology\Model\StartersLeaversFilter | The option to filter on whether the employee is a starter or leaver.
+$sortBy = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\PayRunEntrySortBy(); // \SynergiTech\Staffology\Model\PayRunEntrySortBy | The option to sort by a certain field. Default is Payroll Code.
+$sortDescending = false; // bool | Whether to sort in ascending or descending order.
+$rolledBackOnly = false; // bool | If set to true, returns rolled back pay run entries. If false, returns all entries.
+
+try {
+    $result = $apiInstance->getPayRunEntryNavigationPayRun($employerId, $payRunEntryId, $searchTerm, $zeroPaid, $departmentCode, $startersLeavers, $sortBy, $sortDescending, $rolledBackOnly);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PayRunApi->getPayRunEntryNavigationPayRun: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The ID of the employer. | |
+| **payRunEntryId** | **string**| The unique identifier of the payrunentry for which to build navigation context. | |
+| **searchTerm** | **string**| An optional search term to filter employees. | [optional] |
+| **zeroPaid** | [**\SynergiTech\Staffology\Model\ZeroPaidFilter**](../Model/.md)| The option to filter pay run entries by negative paid, zero paid, and non-zero paid. | [optional] |
+| **departmentCode** | **string**| The option to filter on department code. | [optional] |
+| **startersLeavers** | [**\SynergiTech\Staffology\Model\StartersLeaversFilter**](../Model/.md)| The option to filter on whether the employee is a starter or leaver. | [optional] |
+| **sortBy** | [**\SynergiTech\Staffology\Model\PayRunEntrySortBy**](../Model/.md)| The option to sort by a certain field. Default is Payroll Code. | [optional] |
+| **sortDescending** | **bool**| Whether to sort in ascending or descending order. | [optional] [default to false] |
+| **rolledBackOnly** | **bool**| If set to true, returns rolled back pay run entries. If false, returns all entries. | [optional] [default to false] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\PayRunEntryNavigation**](../Model/PayRunEntryNavigation.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -668,7 +960,7 @@ try {
 ## `getPayRunEntryPayRun()`
 
 ```php
-getPayRunEntryPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $id, $ordinal): \SynergiTech\Staffology\Model\PayRunEntry
+getPayRunEntryPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $id, $ordinal, $differenceOnly): \SynergiTech\Staffology\Model\PayRunEntry
 ```
 
 Get a PayRunEntry
@@ -698,9 +990,10 @@ $periodNumber = 56; // int
 $taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
 $id = 'id_example'; // string
 $ordinal = 1; // int
+$differenceOnly = false; // bool | If the PayRunEntry is part of a supplementary PayRun and this is set to true, the PayRunEntry will contain the differences between the current pay run version of the PayRunEntry and its previous version
 
 try {
-    $result = $apiInstance->getPayRunEntryPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $id, $ordinal);
+    $result = $apiInstance->getPayRunEntryPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $id, $ordinal, $differenceOnly);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PayRunApi->getPayRunEntryPayRun: ', $e->getMessage(), PHP_EOL;
@@ -717,6 +1010,7 @@ try {
 | **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
 | **id** | **string**|  | |
 | **ordinal** | **int**|  | [optional] [default to 1] |
+| **differenceOnly** | **bool**| If the PayRunEntry is part of a supplementary PayRun and this is set to true, the PayRunEntry will contain the differences between the current pay run version of the PayRunEntry and its previous version | [optional] [default to false] |
 
 ### Return type
 
@@ -806,7 +1100,7 @@ try {
 ## `getPayRunJournalPayRun()`
 
 ```php
-getPayRunJournalPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $deptBreakdown): \SynergiTech\Staffology\Model\PayRunJournal
+getPayRunJournalPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $deptBreakdown, $includeApprenticeLevy, $allSchedules): \SynergiTech\Staffology\Model\PayRunJournal
 ```
 
 Get Journal for PayRun
@@ -838,9 +1132,11 @@ $periodNumber = 56; // int
 $taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
 $ordinal = 1; // int
 $deptBreakdown = false; // bool | Set to true and the journal will be split between any relevant Departments
+$includeApprenticeLevy = false; // bool | Set to true to include Apprenticeship Levy amounts in the journal if the employer is liable
+$allSchedules = false; // bool | Set to true to display Apprenticeship Levy amount for all schedules; otherwise, only for the selected schedule in the journal
 
 try {
-    $result = $apiInstance->getPayRunJournalPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $deptBreakdown);
+    $result = $apiInstance->getPayRunJournalPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $deptBreakdown, $includeApprenticeLevy, $allSchedules);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PayRunApi->getPayRunJournalPayRun: ', $e->getMessage(), PHP_EOL;
@@ -857,6 +1153,8 @@ try {
 | **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
 | **ordinal** | **int**|  | [optional] [default to 1] |
 | **deptBreakdown** | **bool**| Set to true and the journal will be split between any relevant Departments | [optional] [default to false] |
+| **includeApprenticeLevy** | **bool**| Set to true to include Apprenticeship Levy amounts in the journal if the employer is liable | [optional] [default to false] |
+| **allSchedules** | **bool**| Set to true to display Apprenticeship Levy amount for all schedules; otherwise, only for the selected schedule in the journal | [optional] [default to false] |
 
 ### Return type
 
@@ -946,7 +1244,7 @@ try {
 ## `getPayRunPayRun()`
 
 ```php
-getPayRunPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $pageNum, $pageSize, $searchTerm, $zeroPaid, $departmentCode, $startersLeavers, $sortBy, $sortDescending, $rolledBackOnly): \SynergiTech\Staffology\Model\PayRun
+getPayRunPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $pageNum, $pageSize, $searchTerm, $zeroPaid, $departmentCode, $startersLeavers, $sortBy, $sortDescending, $rolledBackOnly, $version, $combinePayRuns): \SynergiTech\Staffology\Model\PayRun
 ```
 
 Get a PayRun
@@ -984,9 +1282,11 @@ $startersLeavers = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Mod
 $sortBy = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\PayRunEntrySortBy(); // \SynergiTech\Staffology\Model\PayRunEntrySortBy | The option to sort by a certain field. Default is Payroll Code
 $sortDescending = false; // bool | Whether to sort in ascending or descending order
 $rolledBackOnly = false; // bool | If set to true, returns rolled back pay run entries. If false, returns all entries.
+$version = 56; // int | If supplementary pay runs have been created this can be used to retrieve the specific supplementary pay run version
+$combinePayRuns = false; // bool | If supplementary pay runs have been created this can be used to retrieve the combined latest version of the pay run with all latest version pay run entries
 
 try {
-    $result = $apiInstance->getPayRunPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $pageNum, $pageSize, $searchTerm, $zeroPaid, $departmentCode, $startersLeavers, $sortBy, $sortDescending, $rolledBackOnly);
+    $result = $apiInstance->getPayRunPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $pageNum, $pageSize, $searchTerm, $zeroPaid, $departmentCode, $startersLeavers, $sortBy, $sortDescending, $rolledBackOnly, $version, $combinePayRuns);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PayRunApi->getPayRunPayRun: ', $e->getMessage(), PHP_EOL;
@@ -1011,6 +1311,8 @@ try {
 | **sortBy** | [**\SynergiTech\Staffology\Model\PayRunEntrySortBy**](../Model/.md)| The option to sort by a certain field. Default is Payroll Code | [optional] |
 | **sortDescending** | **bool**| Whether to sort in ascending or descending order | [optional] [default to false] |
 | **rolledBackOnly** | **bool**| If set to true, returns rolled back pay run entries. If false, returns all entries. | [optional] [default to false] |
+| **version** | **int**| If supplementary pay runs have been created this can be used to retrieve the specific supplementary pay run version | [optional] |
+| **combinePayRuns** | **bool**| If supplementary pay runs have been created this can be used to retrieve the combined latest version of the pay run with all latest version pay run entries | [optional] [default to false] |
 
 ### Return type
 
@@ -1307,7 +1609,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1443,7 +1745,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1717,7 +2019,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1727,7 +2029,7 @@ try {
 ## `reOpenPayRunPayRun()`
 
 ```php
-reOpenPayRunPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal): \SynergiTech\Staffology\Model\PayRun
+reOpenPayRunPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $version): \SynergiTech\Staffology\Model\PayRun
 ```
 
 Re-open a PayRun (deprecated)
@@ -1758,9 +2060,10 @@ $payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\Pay
 $periodNumber = 56; // int
 $taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
 $ordinal = 1; // int
+$version = 56; // int
 
 try {
-    $result = $apiInstance->reOpenPayRunPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal);
+    $result = $apiInstance->reOpenPayRunPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $version);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PayRunApi->reOpenPayRunPayRun: ', $e->getMessage(), PHP_EOL;
@@ -1776,6 +2079,7 @@ try {
 | **periodNumber** | **int**|  | |
 | **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
 | **ordinal** | **int**|  | [optional] [default to 1] |
+| **version** | **int**|  | [optional] |
 
 ### Return type
 
@@ -1859,7 +2163,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1869,7 +2173,7 @@ try {
 ## `sendPayslipEmailsPayRun()`
 
 ```php
-sendPayslipEmailsPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $id)
+sendPayslipEmailsPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $id, $version)
 ```
 
 (Re)send Payslip Emails
@@ -1901,9 +2205,10 @@ $periodNumber = 56; // int | The period number of the pay run.
 $taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear | The tax year of the pay run.
 $ordinal = 1; // int | The ordinal number of the pay run.
 $id = 'id_example'; // string | The UniqueId of the pay run entry (optional).
+$version = 56; // int | If supplementary pay runs have been created this can be used to specify the supplementary pay run version.
 
 try {
-    $apiInstance->sendPayslipEmailsPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $id);
+    $apiInstance->sendPayslipEmailsPayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $id, $version);
 } catch (Exception $e) {
     echo 'Exception when calling PayRunApi->sendPayslipEmailsPayRun: ', $e->getMessage(), PHP_EOL;
 }
@@ -1919,6 +2224,7 @@ try {
 | **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)| The tax year of the pay run. | |
 | **ordinal** | **int**| The ordinal number of the pay run. | [optional] [default to 1] |
 | **id** | **string**| The UniqueId of the pay run entry (optional). | [optional] |
+| **version** | **int**| If supplementary pay runs have been created this can be used to specify the supplementary pay run version. | [optional] |
 
 ### Return type
 
@@ -2071,7 +2377,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2081,7 +2387,7 @@ try {
 ## `updatePayRunPayRun()`
 
 ```php
-updatePayRunPayRun($employerId, $taxYear, $payPeriod, $periodNumber, $ordinal, $sendPayslipEmails, $payslipReleaseType, $payslipScheduledDateTime, $payRunStateChange): \SynergiTech\Staffology\Model\PayRun
+updatePayRunPayRun($employerId, $taxYear, $payPeriod, $periodNumber, $ordinal, $sendPayslipEmails, $payslipReleaseType, $payslipScheduledDateTime, $version, $fpsLateReason, $payRunStateChange): \SynergiTech\Staffology\Model\PayRun
 ```
 
 Update PayRun
@@ -2115,10 +2421,12 @@ $ordinal = 1; // int
 $sendPayslipEmails = false; // bool | Only relevant if setting the State to Finalised. Set to true if you want to have payslips emailed to employees.
 $payslipReleaseType = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\PayslipReleaseType(); // \SynergiTech\Staffology\Model\PayslipReleaseType
 $payslipScheduledDateTime = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$version = 56; // int | If supplementary pay runs have been created this can be used to update the specific supplementary pay run version
+$fpsLateReason = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\FpsLateReason(); // \SynergiTech\Staffology\Model\FpsLateReason
 $payRunStateChange = new \SynergiTech\Staffology\Model\PayRunStateChange(); // \SynergiTech\Staffology\Model\PayRunStateChange | Specify the PayRun state you want to change to and the reason for the change.  Only Open and Finalised states are available at the moment.  Other states are used with Bureau functionality which isn't currently generally available.
 
 try {
-    $result = $apiInstance->updatePayRunPayRun($employerId, $taxYear, $payPeriod, $periodNumber, $ordinal, $sendPayslipEmails, $payslipReleaseType, $payslipScheduledDateTime, $payRunStateChange);
+    $result = $apiInstance->updatePayRunPayRun($employerId, $taxYear, $payPeriod, $periodNumber, $ordinal, $sendPayslipEmails, $payslipReleaseType, $payslipScheduledDateTime, $version, $fpsLateReason, $payRunStateChange);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PayRunApi->updatePayRunPayRun: ', $e->getMessage(), PHP_EOL;
@@ -2137,6 +2445,8 @@ try {
 | **sendPayslipEmails** | **bool**| Only relevant if setting the State to Finalised. Set to true if you want to have payslips emailed to employees. | [optional] [default to false] |
 | **payslipReleaseType** | [**\SynergiTech\Staffology\Model\PayslipReleaseType**](../Model/.md)|  | [optional] |
 | **payslipScheduledDateTime** | **\DateTime**|  | [optional] |
+| **version** | **int**| If supplementary pay runs have been created this can be used to update the specific supplementary pay run version | [optional] |
+| **fpsLateReason** | [**\SynergiTech\Staffology\Model\FpsLateReason**](../Model/.md)|  | [optional] |
 | **payRunStateChange** | [**\SynergiTech\Staffology\Model\PayRunStateChange**](../Model/PayRunStateChange.md)| Specify the PayRun state you want to change to and the reason for the change.  Only Open and Finalised states are available at the moment.  Other states are used with Bureau functionality which isn&#39;t currently generally available. | [optional] |
 
 ### Return type
@@ -2149,7 +2459,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2159,7 +2469,7 @@ try {
 ## `updatePaymentDatePayRun()`
 
 ```php
-updatePaymentDatePayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $body): \SynergiTech\Staffology\Model\PayRun
+updatePaymentDatePayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $version, $body): \SynergiTech\Staffology\Model\PayRun
 ```
 
 Set PaymentDate
@@ -2190,10 +2500,11 @@ $payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\Pay
 $periodNumber = 56; // int
 $taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYear(); // \SynergiTech\Staffology\Model\TaxYear
 $ordinal = 1; // int
+$version = 56; // int
 $body = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
 
 try {
-    $result = $apiInstance->updatePaymentDatePayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $body);
+    $result = $apiInstance->updatePaymentDatePayRun($employerId, $payPeriod, $periodNumber, $taxYear, $ordinal, $version, $body);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PayRunApi->updatePaymentDatePayRun: ', $e->getMessage(), PHP_EOL;
@@ -2209,6 +2520,7 @@ try {
 | **periodNumber** | **int**|  | |
 | **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)|  | |
 | **ordinal** | **int**|  | [optional] [default to 1] |
+| **version** | **int**|  | [optional] |
 | **body** | **\DateTime**|  | [optional] |
 
 ### Return type
@@ -2221,7 +2533,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2365,7 +2677,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

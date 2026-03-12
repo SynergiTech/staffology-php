@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**tokenDescription** | **string** | Token Description | [optional]
-**mapping** | **string** | CostCentre Journal Overrides Mapping | [optional]
 **journalTokenPublicId** | **string** | Journal Token Public Id | [optional]
+**mapping** | **string** | CostCentre Journal Overrides Mapping | [optional]
+**tokenDescription** | **string** | Token Description | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

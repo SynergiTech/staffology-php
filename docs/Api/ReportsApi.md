@@ -18,15 +18,18 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**cisSubContractorSummaryReports()**](ReportsApi.md#cisSubContractorSummaryReports) | **GET** /employers/{employerId}/reports/cissummary | CIS Subcontractor Summary |
 | [**costAnalysisReports()**](ReportsApi.md#costAnalysisReports) | **GET** /employers/{employerId}/reports/{taxYear}/{payPeriod}/costanalysis | Cost Analysis |
 | [**costOfEmploymentReports()**](ReportsApi.md#costOfEmploymentReports) | **GET** /employers/{employerId}/reports/{taxYear}/{payPeriod}/costofemployment | Cost Of Employment |
+| [**cyclicReenrolmentReports()**](ReportsApi.md#cyclicReenrolmentReports) | **GET** /employers/{employerId}/reports/cyclicreenrolment | Export Cyclic Re-enrolments |
 | [**downloadMaternitySchedulesReports()**](ReportsApi.md#downloadMaternitySchedulesReports) | **GET** /employers/{employerId}/reports/downloadmaternityschedules | Download Maternity Payment Schedule |
 | [**emailP11DMultipleReports()**](ReportsApi.md#emailP11DMultipleReports) | **POST** /employers/{employerId}/reports/p11d/email | Email P11D to all Employees |
 | [**emailP11DReports()**](ReportsApi.md#emailP11DReports) | **POST** /employers/{employerId}/reports/p11d/email/{employeeId} | Email P11D to an Employee |
+| [**emailP45MutlipleReports()**](ReportsApi.md#emailP45MutlipleReports) | **POST** /employers/{employerId}/reports/{payPeriod}/{period}/{ordinal}/p45-email-multiple | Email P45 to multiple employees |
 | [**emailP45Reports()**](ReportsApi.md#emailP45Reports) | **POST** /employers/{employerId}/reports/p45/email | Email P45 to Employee |
 | [**emailP60MultipleReports()**](ReportsApi.md#emailP60MultipleReports) | **POST** /employers/{employerId}/reports/p60/email | Email P60 to all Employees |
 | [**emailP60Reports()**](ReportsApi.md#emailP60Reports) | **POST** /employers/{employerId}/reports/p60/email/{employeeId} | Email P60 to an Employee |
 | [**employeeBenefitsReports()**](ReportsApi.md#employeeBenefitsReports) | **GET** /employers/{employerId}/reports/{taxYear}/EmployeeBenefits | Employee Benefits |
 | [**employeeExportReports()**](ReportsApi.md#employeeExportReports) | **GET** /employees | Employee Export Details |
 | [**employeeLeaveReports()**](ReportsApi.md#employeeLeaveReports) | **GET** /employers/{employerId}/reports/employeeleave | Employee Leave |
+| [**employeeLoanExportReports()**](ReportsApi.md#employeeLoanExportReports) | **GET** /employers/{employerId}/reports/{payPeriod}/employeeloanexport | Employee Loan Export |
 | [**employeePaymentsReportReports()**](ReportsApi.md#employeePaymentsReportReports) | **POST** /employers/{employerId}/reports/{payPeriod}/employeepayments | Employee Payments Report |
 | [**employeeRoleExportReports()**](ReportsApi.md#employeeRoleExportReports) | **GET** /employeeroles | Employee Export Roles Details |
 | [**employerChangesReports()**](ReportsApi.md#employerChangesReports) | **GET** /employers/{employerId}/reports/employerchanges | Gets audit changes for a company. |
@@ -37,6 +40,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**fullSummaryOfPayReports()**](ReportsApi.md#fullSummaryOfPayReports) | **GET** /employers/{employerId}/reports/{taxYear}/{payPeriod}/fullsummaryofpay | Cost Of Employment |
 | [**furloughReportReports()**](ReportsApi.md#furloughReportReports) | **GET** /employers/{employerId}/reports/{taxYear}/{payPeriod}/{periodNumber}/furlough | FurloughReport |
 | [**genderPayGapReports()**](ReportsApi.md#genderPayGapReports) | **GET** /employers/{employerId}/reports/{taxYear}/GenderPayGap | Gender Pay Gap |
+| [**getP45AvailabilityReports()**](ReportsApi.md#getP45AvailabilityReports) | **GET** /employers/{employerId}/reports/p45-availability | Get P45 Download Availability |
 | [**getPayRunCsvReports()**](ReportsApi.md#getPayRunCsvReports) | **GET** /employers/{employerId}/reports/{taxYear}/{payPeriod}/{periodNumber}/payruncsv | Get PayRun CSV |
 | [**grossToNetReports()**](ReportsApi.md#grossToNetReports) | **GET** /employers/{employerId}/reports/{taxYear}/{payPeriod}/gross-to-net | Gross To Net |
 | [**holidayReports()**](ReportsApi.md#holidayReports) | **GET** /employers/{employerId}/reports/holiday | Holiday |
@@ -52,6 +56,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**p11Reports()**](ReportsApi.md#p11Reports) | **GET** /employers/{employerId}/reports/{taxYear}/{employeeId}/p11 | P11 |
 | [**p30Reports()**](ReportsApi.md#p30Reports) | **GET** /employers/{employerId}/reports/{taxYear}/p30/{periodEnding} | P30 |
 | [**p32Reports()**](ReportsApi.md#p32Reports) | **GET** /employers/{employerId}/reports/{taxYear}/p32 | P32 |
+| [**p45MultipleReports()**](ReportsApi.md#p45MultipleReports) | **GET** /employers/{employerId}/reports/{payPeriod}/{period}/{ordinal}/p45-multiple | P45 for Multiple Employees |
 | [**p45Reports()**](ReportsApi.md#p45Reports) | **GET** /employers/{employerId}/reports/p45 | P45 For Employee |
 | [**p60MultipleReports()**](ReportsApi.md#p60MultipleReports) | **GET** /employers/{employerId}/reports/{taxYear}/p60 | All P60s For TaxYear |
 | [**p60Reports()**](ReportsApi.md#p60Reports) | **GET** /employers/{employerId}/reports/{taxYear}/p60/{employeeId} | P60 For Employee |
@@ -286,7 +291,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -428,7 +433,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/pdf`, `application/json`, `text/html`
+- **Accept**: `application/json`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -502,7 +507,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -574,7 +579,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -583,7 +588,7 @@ try {
 ## `bankPaymentInstructionsReports()`
 
 ```php
-bankPaymentInstructionsReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $paymentDate, $bankHoliday, $ordinal, $incPensions, $incHmrc, $incAeos, $incDeductions): \SynergiTech\Staffology\Model\BankPaymentInstructionReportResponse
+bankPaymentInstructionsReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $paymentDate, $bankHoliday, $ordinal, $incPensions, $incHmrc, $incAeos, $incDeductions, $version): \SynergiTech\Staffology\Model\BankPaymentInstructionReportResponse
 ```
 
 Bank Payment Instructions
@@ -621,9 +626,10 @@ $incPensions = false; // bool | Set to true and we'll include any payment due to
 $incHmrc = false; // bool | Set to true and we'll include any payment due to HMRC
 $incAeos = false; // bool | Set to true and we'll include any payment due as a result of AttachmentOrders
 $incDeductions = false; // bool | Set to true and we'll include any payment due to Deductions that are set to be paid to a Payee
+$version = 56; // int | Will indicate what version of the payrun will be shown. If left empty, will show full pay run.
 
 try {
-    $result = $apiInstance->bankPaymentInstructionsReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $paymentDate, $bankHoliday, $ordinal, $incPensions, $incHmrc, $incAeos, $incDeductions);
+    $result = $apiInstance->bankPaymentInstructionsReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $paymentDate, $bankHoliday, $ordinal, $incPensions, $incHmrc, $incAeos, $incDeductions, $version);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ReportsApi->bankPaymentInstructionsReports: ', $e->getMessage(), PHP_EOL;
@@ -646,6 +652,7 @@ try {
 | **incHmrc** | **bool**| Set to true and we&#39;ll include any payment due to HMRC | [optional] [default to false] |
 | **incAeos** | **bool**| Set to true and we&#39;ll include any payment due as a result of AttachmentOrders | [optional] [default to false] |
 | **incDeductions** | **bool**| Set to true and we&#39;ll include any payment due to Deductions that are set to be paid to a Payee | [optional] [default to false] |
+| **version** | **int**| Will indicate what version of the payrun will be shown. If left empty, will show full pay run. | [optional] |
 
 ### Return type
 
@@ -658,7 +665,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `application/zip`
+- **Accept**: `application/json`, `application/zip`, `text/csv`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -862,7 +869,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/pdf`, `application/json`
+- **Accept**: `application/json`, `application/pdf`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -926,7 +933,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/pdf`, `text/html`, `text/csv`, `application/json`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -1000,7 +1007,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -1074,7 +1081,73 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/html`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `cyclicReenrolmentReports()`
+
+```php
+cyclicReenrolmentReports($employerId, $reenrolmentDate, $accept): \SynergiTech\Staffology\Model\CyclicReenrolmentReportReportResponse
+```
+
+Export Cyclic Re-enrolments
+
+Returns a report for Cyclic Re-enrolments for a given re-enrolment date.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\ReportsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The Id of the Employer.
+$reenrolmentDate = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | The re-enrolment date in the format YYYY-MM-DD.
+$accept = 'accept_example'; // string
+
+try {
+    $result = $apiInstance->cyclicReenrolmentReports($employerId, $reenrolmentDate, $accept);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ReportsApi->cyclicReenrolmentReports: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The Id of the Employer. | |
+| **reenrolmentDate** | **\DateTime**| The re-enrolment date in the format YYYY-MM-DD. | [optional] |
+| **accept** | **string**|  | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\CyclicReenrolmentReportReportResponse**](../Model/CyclicReenrolmentReportReportResponse.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -1141,8 +1214,8 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
-- **Accept**: `application/pdf`, `application/json`, `text/html`, `application/octet-stream`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
+- **Accept**: `application/json`, `application/octet-stream`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -1260,6 +1333,73 @@ try {
 | **employerId** | **string**| The Id of the Employer. | |
 | **employeeId** | **string**| The Id of the Employee you want the email a P11D to. | |
 | **taxYear** | [**\SynergiTech\Staffology\Model\TaxYear**](../Model/.md)| The TaxYear you want P11Ds for. | [optional] |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `emailP45MutlipleReports()`
+
+```php
+emailP45MutlipleReports($employerId, $payPeriod, $period, $ordinal)
+```
+
+Email P45 to multiple employees
+
+Email P45 to multiple Employees you've marked as a leaver for a period in the employer's current tax year
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\ReportsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The Id of the Employer.
+$payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\PayPeriods(); // \SynergiTech\Staffology\Model\PayPeriods | The PayPeriod of the PayRun.
+$period = 56; // int | The Period of the PayRun.
+$ordinal = 56; // int | The Ordinal of the PayRun.
+
+try {
+    $apiInstance->emailP45MutlipleReports($employerId, $payPeriod, $period, $ordinal);
+} catch (Exception $e) {
+    echo 'Exception when calling ReportsApi->emailP45MutlipleReports: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The Id of the Employer. | |
+| **payPeriod** | [**\SynergiTech\Staffology\Model\PayPeriods**](../Model/.md)| The PayPeriod of the PayRun. | |
+| **period** | **int**| The Period of the PayRun. | |
+| **ordinal** | **int**| The Ordinal of the PayRun. | |
 
 ### Return type
 
@@ -1681,10 +1821,78 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `employeeLoanExportReports()`
+
+```php
+employeeLoanExportReports($employerId, $payPeriod, $accept, $ordinal): \SynergiTech\Staffology\Model\EmployeeLoanExportReportReportResponse
+```
+
+Employee Loan Export
+
+Returns the Employees Loan Export report for the given pay schedule
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\ReportsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The Id of the Employer.
+$payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\PayPeriods(); // \SynergiTech\Staffology\Model\PayPeriods
+$accept = 'accept_example'; // string
+$ordinal = 1; // int
+
+try {
+    $result = $apiInstance->employeeLoanExportReports($employerId, $payPeriod, $accept, $ordinal);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ReportsApi->employeeLoanExportReports: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The Id of the Employer. | |
+| **payPeriod** | [**\SynergiTech\Staffology\Model\PayPeriods**](../Model/.md)|  | |
+| **accept** | **string**|  | [optional] |
+| **ordinal** | **int**|  | [optional] [default to 1] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\EmployeeLoanExportReportReportResponse**](../Model/EmployeeLoanExportReportReportResponse.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `text/csv`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `employeePaymentsReportReports()`
 
 ```php
-employeePaymentsReportReports($employerId, $payPeriod, $accept, $contractEmployeePaymentsReportRequest): \SynergiTech\Staffology\Model\EmployeePaymentsReportReportResponse
+employeePaymentsReportReports($employerId, $payPeriod, $accept, $contractEmployeePaymentsReportRequest): \SynergiTech\Staffology\Model\EmployeePaymentsReportLineListReportResponse
 ```
 
 Employee Payments Report
@@ -1734,7 +1942,7 @@ try {
 
 ### Return type
 
-[**\SynergiTech\Staffology\Model\EmployeePaymentsReportReportResponse**](../Model/EmployeePaymentsReportReportResponse.md)
+[**\SynergiTech\Staffology\Model\EmployeePaymentsReportLineListReportResponse**](../Model/EmployeePaymentsReportLineListReportResponse.md)
 
 ### Authorization
 
@@ -1742,7 +1950,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`, `text/csv`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2002,7 +2210,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2213,7 +2421,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -2285,7 +2493,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -2357,7 +2565,69 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getP45AvailabilityReports()`
+
+```php
+getP45AvailabilityReports($employerId): \SynergiTech\Staffology\Model\ContractP45AvailabilityResponse[]
+```
+
+Get P45 Download Availability
+
+Checks if there are leavers in each pay run of the employer's current tax year for downloading P45.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\ReportsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The Id of the Employer.
+
+try {
+    $result = $apiInstance->getP45AvailabilityReports($employerId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ReportsApi->getP45AvailabilityReports: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The Id of the Employer. | |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\ContractP45AvailabilityResponse[]**](../Model/ContractP45AvailabilityResponse.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -2442,7 +2712,7 @@ try {
 ## `grossToNetReports()`
 
 ```php
-grossToNetReports($employerId, $payPeriod, $taxYear, $fromPeriod, $toPeriod, $accept, $sortBy, $sortDescending, $ordinal, $forCis): \SynergiTech\Staffology\Model\GrossToNetReportReportResponse
+grossToNetReports($employerId, $payPeriod, $taxYear, $fromPeriod, $toPeriod, $accept, $sortBy, $sortDescending, $ordinal, $forCis, $version): \SynergiTech\Staffology\Model\GrossToNetReportReportResponse
 ```
 
 Gross To Net
@@ -2478,9 +2748,10 @@ $sortBy = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\Report
 $sortDescending = True; // bool | Defines whether to sort the data in descending order. Defaults to false.
 $ordinal = 1; // int
 $forCis = false; // bool | If true then CIS Subcontractors are reported on.              If all your employees are CIS Subcontractors then this will default to true, otherwise it defaults to false
+$version = 56; // int | Will indicate what version of the payrun will be shown. If left empty, will show full pay run.
 
 try {
-    $result = $apiInstance->grossToNetReports($employerId, $payPeriod, $taxYear, $fromPeriod, $toPeriod, $accept, $sortBy, $sortDescending, $ordinal, $forCis);
+    $result = $apiInstance->grossToNetReports($employerId, $payPeriod, $taxYear, $fromPeriod, $toPeriod, $accept, $sortBy, $sortDescending, $ordinal, $forCis, $version);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ReportsApi->grossToNetReports: ', $e->getMessage(), PHP_EOL;
@@ -2501,6 +2772,7 @@ try {
 | **sortDescending** | **bool**| Defines whether to sort the data in descending order. Defaults to false. | [optional] |
 | **ordinal** | **int**|  | [optional] [default to 1] |
 | **forCis** | **bool**| If true then CIS Subcontractors are reported on.              If all your employees are CIS Subcontractors then this will default to true, otherwise it defaults to false | [optional] [default to false] |
+| **version** | **int**| Will indicate what version of the payrun will be shown. If left empty, will show full pay run. | [optional] |
 
 ### Return type
 
@@ -2513,7 +2785,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -2581,7 +2853,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -2655,7 +2927,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -2664,7 +2936,7 @@ try {
 ## `loanBalancesReports()`
 
 ```php
-loanBalancesReports($employerId, $payPeriod, $accept, $ordinal): \SynergiTech\Staffology\Model\LoanBalancesReportReportResponse
+loanBalancesReports($employerId, $payPeriod, $accept, $ordinal, $outstandingOnly): \SynergiTech\Staffology\Model\LoanBalancesReportReportResponse
 ```
 
 Loan Balances
@@ -2694,9 +2966,10 @@ $employerId = 'employerId_example'; // string | The Id of the Employer.
 $payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\PayPeriods(); // \SynergiTech\Staffology\Model\PayPeriods
 $accept = 'accept_example'; // string
 $ordinal = 1; // int
+$outstandingOnly = true; // bool
 
 try {
-    $result = $apiInstance->loanBalancesReports($employerId, $payPeriod, $accept, $ordinal);
+    $result = $apiInstance->loanBalancesReports($employerId, $payPeriod, $accept, $ordinal, $outstandingOnly);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ReportsApi->loanBalancesReports: ', $e->getMessage(), PHP_EOL;
@@ -2711,6 +2984,7 @@ try {
 | **payPeriod** | [**\SynergiTech\Staffology\Model\PayPeriods**](../Model/.md)|  | |
 | **accept** | **string**|  | [optional] |
 | **ordinal** | **int**|  | [optional] [default to 1] |
+| **outstandingOnly** | **bool**|  | [optional] [default to true] |
 
 ### Return type
 
@@ -2723,7 +2997,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `application/pdf`, `text/html`, `text/csv`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -2791,7 +3065,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -2863,7 +3137,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -2995,7 +3269,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `application/pdf`, `text/html`, `application/octet-stream`
+- **Accept**: `application/json`, `application/octet-stream`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -3063,7 +3337,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `application/pdf`, `text/html`, `application/octet-stream`
+- **Accept**: `application/json`, `application/octet-stream`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -3197,7 +3471,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/pdf`, `application/json`, `text/html`
+- **Accept**: `application/json`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -3265,7 +3539,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/pdf`, `application/json`, `text/csv`, `text/html`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -3399,7 +3673,77 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/html`, `application/pdf`, `text/csv`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `p45MultipleReports()`
+
+```php
+p45MultipleReports($employerId, $payPeriod, $period, $ordinal, $accept): \SynergiTech\Staffology\Model\ReportResponse
+```
+
+P45 for Multiple Employees
+
+Get P45s for multiple employees for a specific period in the employer's current tax year
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\ReportsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The employer id.
+$payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\PayPeriods(); // \SynergiTech\Staffology\Model\PayPeriods | The PayPeriod of the PayRun.
+$period = 56; // int | The Period of the PayRun.
+$ordinal = 56; // int | The Ordinal of the PayRun.
+$accept = 'accept_example'; // string
+
+try {
+    $result = $apiInstance->p45MultipleReports($employerId, $payPeriod, $period, $ordinal, $accept);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ReportsApi->p45MultipleReports: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The employer id. | |
+| **payPeriod** | [**\SynergiTech\Staffology\Model\PayPeriods**](../Model/.md)| The PayPeriod of the PayRun. | |
+| **period** | **int**| The Period of the PayRun. | |
+| **ordinal** | **int**| The Ordinal of the PayRun. | |
+| **accept** | **string**|  | [optional] |
+
+### Return type
+
+[**\SynergiTech\Staffology\Model\ReportResponse**](../Model/ReportResponse.md)
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/octet-stream`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -3465,7 +3809,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `application/pdf`, `text/html`, `application/octet-stream`
+- **Accept**: `application/json`, `application/octet-stream`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -3533,7 +3877,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `application/pdf`, `text/html`, `application/octet-stream`
+- **Accept**: `application/json`, `application/octet-stream`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -3601,7 +3945,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `application/pdf`, `text/html`, `application/octet-stream`
+- **Accept**: `application/json`, `application/octet-stream`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -3677,7 +4021,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/pdf`, `application/json`, `text/csv`, `text/xml`, `text/html`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`, `text/xml`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -3817,7 +4161,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -3970,7 +4314,7 @@ try {
 ## `payRunPaymentsReports()`
 
 ```php
-payRunPaymentsReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $bankHoliday, $ordinal, $includeNonEmployeePayments): \SynergiTech\Staffology\Model\PayrunPaymentsReportReportResponse
+payRunPaymentsReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $bankHoliday, $ordinal, $includeNonEmployeePayments, $version): \SynergiTech\Staffology\Model\PayrunPaymentsReportReportResponse
 ```
 
 PayRun Payments
@@ -4004,9 +4348,10 @@ $accept = 'accept_example'; // string
 $bankHoliday = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\BankHolidayCollection(); // \SynergiTech\Staffology\Model\BankHolidayCollection | Specifies the region whose bank holidays are to be considered in the operation.
 $ordinal = 1; // int
 $includeNonEmployeePayments = false; // bool | If set to true then we'll also include payments that need to be made to HMRC and PensionProviders
+$version = 56; // int | Will indicate what version of the payrun will be shown. If left empty, will show full pay run.
 
 try {
-    $result = $apiInstance->payRunPaymentsReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $bankHoliday, $ordinal, $includeNonEmployeePayments);
+    $result = $apiInstance->payRunPaymentsReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $bankHoliday, $ordinal, $includeNonEmployeePayments, $version);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ReportsApi->payRunPaymentsReports: ', $e->getMessage(), PHP_EOL;
@@ -4025,6 +4370,7 @@ try {
 | **bankHoliday** | [**\SynergiTech\Staffology\Model\BankHolidayCollection**](../Model/.md)| Specifies the region whose bank holidays are to be considered in the operation. | [optional] |
 | **ordinal** | **int**|  | [optional] [default to 1] |
 | **includeNonEmployeePayments** | **bool**| If set to true then we&#39;ll also include payments that need to be made to HMRC and PensionProviders | [optional] [default to false] |
+| **version** | **int**| Will indicate what version of the payrun will be shown. If left empty, will show full pay run. | [optional] |
 
 ### Return type
 
@@ -4037,7 +4383,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -4342,7 +4688,7 @@ try {
 ## `payrollJournalCsvReportReports()`
 
 ```php
-payrollJournalCsvReportReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $ordinal, $deptBreakdown): \SynergiTech\Staffology\Model\ReportResponse
+payrollJournalCsvReportReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $ordinal, $deptBreakdown, $includeApprenticeLevy, $allSchedules): \SynergiTech\Staffology\Model\ReportResponse
 ```
 
 Payroll Journal CSV
@@ -4375,9 +4721,11 @@ $taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYe
 $accept = 'accept_example'; // string
 $ordinal = 1; // int
 $deptBreakdown = false; // bool | Set to true and the journal will be split between any relevant Departments
+$includeApprenticeLevy = false; // bool | Set to true to include Apprenticeship Levy amounts in the journal if the employer is liable
+$allSchedules = false; // bool | Set to true to display Apprenticeship Levy amount for all schedules; otherwise, only for the selected schedule in the journal
 
 try {
-    $result = $apiInstance->payrollJournalCsvReportReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $ordinal, $deptBreakdown);
+    $result = $apiInstance->payrollJournalCsvReportReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $ordinal, $deptBreakdown, $includeApprenticeLevy, $allSchedules);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ReportsApi->payrollJournalCsvReportReports: ', $e->getMessage(), PHP_EOL;
@@ -4395,6 +4743,8 @@ try {
 | **accept** | **string**|  | [optional] |
 | **ordinal** | **int**|  | [optional] [default to 1] |
 | **deptBreakdown** | **bool**| Set to true and the journal will be split between any relevant Departments | [optional] [default to false] |
+| **includeApprenticeLevy** | **bool**| Set to true to include Apprenticeship Levy amounts in the journal if the employer is liable | [optional] [default to false] |
+| **allSchedules** | **bool**| Set to true to display Apprenticeship Levy amount for all schedules; otherwise, only for the selected schedule in the journal | [optional] [default to false] |
 
 ### Return type
 
@@ -4479,7 +4829,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -4551,7 +4901,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -4560,7 +4910,7 @@ try {
 ## `payslipReports()`
 
 ```php
-payslipReports($employerId, $payPeriod, $periodNumber, $taxYear, $id, $accept, $ordinal): \SynergiTech\Staffology\Model\PayslipReportResponse
+payslipReports($employerId, $payPeriod, $periodNumber, $taxYear, $id, $accept, $ordinal, $differenceOnly): \SynergiTech\Staffology\Model\PayslipReportResponse
 ```
 
 Payslip
@@ -4593,9 +4943,10 @@ $taxYear = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\TaxYe
 $id = 'id_example'; // string | The Id of the PayRunEntry.
 $accept = 'accept_example'; // string
 $ordinal = 1; // int
+$differenceOnly = false; // bool | If the PayRunEntry is part of a supplementary PayRun and this is set to true, the PayRunEntry will contain the differences between the current pay run version of the PayRunEntry and its previous version
 
 try {
-    $result = $apiInstance->payslipReports($employerId, $payPeriod, $periodNumber, $taxYear, $id, $accept, $ordinal);
+    $result = $apiInstance->payslipReports($employerId, $payPeriod, $periodNumber, $taxYear, $id, $accept, $ordinal, $differenceOnly);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ReportsApi->payslipReports: ', $e->getMessage(), PHP_EOL;
@@ -4613,6 +4964,7 @@ try {
 | **id** | **string**| The Id of the PayRunEntry. | |
 | **accept** | **string**|  | [optional] |
 | **ordinal** | **int**|  | [optional] [default to 1] |
+| **differenceOnly** | **bool**| If the PayRunEntry is part of a supplementary PayRun and this is set to true, the PayRunEntry will contain the differences between the current pay run version of the PayRunEntry and its previous version | [optional] [default to false] |
 
 ### Return type
 
@@ -4625,7 +4977,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/pdf`, `application/json`, `text/html`, `application/octet-stream`
+- **Accept**: `application/json`, `application/octet-stream`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -4634,7 +4986,7 @@ try {
 ## `payslipsReports()`
 
 ```php
-payslipsReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $ordinal, $unemailed, $deptCode, $startersLeaversFilter, $pageNum, $pageSize, $sortBy, $sortDescending): \SynergiTech\Staffology\Model\ReportResponse
+payslipsReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $ordinal, $unemailed, $deptCode, $startersLeaversFilter, $pageNum, $pageSize, $sortBy, $sortDescending, $version, $differenceOnly): \SynergiTech\Staffology\Model\ReportResponse
 ```
 
 Payslips
@@ -4673,9 +5025,11 @@ $pageNum = 56; // int
 $pageSize = 56; // int
 $sortBy = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\PayRunEntrySortBy(); // \SynergiTech\Staffology\Model\PayRunEntrySortBy
 $sortDescending = false; // bool
+$version = 56; // int | Will indicate what version of the payrun will be shown. If left empty, will show full pay run.
+$differenceOnly = false; // bool | If the selected pay run is supplementary run and this is set to true, this will contain the differences between the current pay run version of the PayRunEntry and its previous version
 
 try {
-    $result = $apiInstance->payslipsReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $ordinal, $unemailed, $deptCode, $startersLeaversFilter, $pageNum, $pageSize, $sortBy, $sortDescending);
+    $result = $apiInstance->payslipsReports($employerId, $payPeriod, $periodNumber, $taxYear, $accept, $ordinal, $unemailed, $deptCode, $startersLeaversFilter, $pageNum, $pageSize, $sortBy, $sortDescending, $version, $differenceOnly);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ReportsApi->payslipsReports: ', $e->getMessage(), PHP_EOL;
@@ -4699,6 +5053,8 @@ try {
 | **pageSize** | **int**|  | [optional] |
 | **sortBy** | [**\SynergiTech\Staffology\Model\PayRunEntrySortBy**](../Model/.md)|  | [optional] |
 | **sortDescending** | **bool**|  | [optional] [default to false] |
+| **version** | **int**| Will indicate what version of the payrun will be shown. If left empty, will show full pay run. | [optional] |
+| **differenceOnly** | **bool**| If the selected pay run is supplementary run and this is set to true, this will contain the differences between the current pay run version of the PayRunEntry and its previous version | [optional] [default to false] |
 
 ### Return type
 
@@ -4781,7 +5137,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -4845,7 +5201,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -4991,7 +5347,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -5057,7 +5413,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -5127,7 +5483,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -5203,7 +5559,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -5291,7 +5647,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `text/html`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -5363,7 +5719,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `text/csv`, `application/pdf`
+- **Accept**: `application/json`, `application/pdf`, `text/csv`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

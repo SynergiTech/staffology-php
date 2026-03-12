@@ -13,6 +13,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**getLeave()**](LeaveApi.md#getLeave) | **GET** /employers/{employerId}/employees/{employeeId}/leave/{id} | Get Leave |
 | [**getMaternityLeaveScheduleLeave()**](LeaveApi.md#getMaternityLeaveScheduleLeave) | **GET** /employers/{employerId}/employees/{employeeId}/leave/statutorymaternityschedule | List Statutory Maternity Leave History |
 | [**getOccupationalMaternityScheduleLeave()**](LeaveApi.md#getOccupationalMaternityScheduleLeave) | **GET** /employers/{employerId}/employees/{employeeId}/leave/occupationalmaternityschedule/{id} | List occupational Maternity Leave History |
+| [**getRoleAssumedPensionablePayLeave()**](LeaveApi.md#getRoleAssumedPensionablePayLeave) | **GET** /employers/{employerId}/employees/{employeeId}/leave/{id}/role/{roleId}/assumedpensionablepay | Get Role Assumed Pensionable Pay |
 | [**indexLeave()**](LeaveApi.md#indexLeave) | **GET** /employers/{employerId}/employees/{employeeId}/leave | List Leave |
 | [**updateLeave()**](LeaveApi.md#updateLeave) | **PUT** /employers/{employerId}/employees/{employeeId}/leave/{id} | Update Leave |
 
@@ -142,7 +143,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -633,6 +634,82 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getRoleAssumedPensionablePayLeave()`
+
+```php
+getRoleAssumedPensionablePayLeave($employerId, $employeeId, $id, $roleId, $payPeriod, $leaveType, $leavePayType, $from): float
+```
+
+Get Role Assumed Pensionable Pay
+
+Calculates the assumed pensionable pay for a specific employee role during a leave period.  For existing leaves (when id is provided), uses the leave's existing configuration.  For new leaves (when id is empty), calculates based on the provided leave type, pay type, and period parameters.  Only supports roles associated with LGPS schemes that allow automatic APP calculation.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure HTTP basic authorization: Basic
+$config = SynergiTech\Staffology\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new SynergiTech\Staffology\Api\LeaveApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$employerId = 'employerId_example'; // string | The unique identifier of the employer
+$employeeId = 'employeeId_example'; // string | The unique identifier of the employee
+$id = 'id_example'; // string | The unique identifier of the leave record (empty GUID for new leaves)
+$roleId = 'roleId_example'; // string | The unique identifier of the employee role for which to calculate assumed pensionable pay
+$payPeriod = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\PayPeriods(); // \SynergiTech\Staffology\Model\PayPeriods | The pay period (required for new leaves, ignored for existing leaves)
+$leaveType = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\LeaveType(); // \SynergiTech\Staffology\Model\LeaveType | The type of leave (required for new leaves, ignored for existing leaves)
+$leavePayType = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\LeavePayType(); // \SynergiTech\Staffology\Model\LeavePayType | The leave payment type (required for new leaves, ignored for existing leaves)
+$from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | The leave start date (required for new leaves, ignored for existing leaves)
+
+try {
+    $result = $apiInstance->getRoleAssumedPensionablePayLeave($employerId, $employeeId, $id, $roleId, $payPeriod, $leaveType, $leavePayType, $from);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling LeaveApi->getRoleAssumedPensionablePayLeave: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **employerId** | **string**| The unique identifier of the employer | |
+| **employeeId** | **string**| The unique identifier of the employee | |
+| **id** | **string**| The unique identifier of the leave record (empty GUID for new leaves) | |
+| **roleId** | **string**| The unique identifier of the employee role for which to calculate assumed pensionable pay | |
+| **payPeriod** | [**\SynergiTech\Staffology\Model\PayPeriods**](../Model/.md)| The pay period (required for new leaves, ignored for existing leaves) | [optional] |
+| **leaveType** | [**\SynergiTech\Staffology\Model\LeaveType**](../Model/.md)| The type of leave (required for new leaves, ignored for existing leaves) | [optional] |
+| **leavePayType** | [**\SynergiTech\Staffology\Model\LeavePayType**](../Model/.md)| The leave payment type (required for new leaves, ignored for existing leaves) | [optional] |
+| **from** | **\DateTime**| The leave start date (required for new leaves, ignored for existing leaves) | [optional] |
+
+### Return type
+
+**float**
+
+### Authorization
+
+[Basic](../../README.md#Basic)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `indexLeave()`
 
 ```php
@@ -756,7 +833,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/*+json`, `application/json`, `application/json-patch+json`, `text/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

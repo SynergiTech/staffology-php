@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**date** | **\DateTime** |  | [optional]
 **manuallyEntered** | **bool** |  | [optional]
 **matchInsteadOfVerify** | **bool** |  | [optional]
 **number** | **string** |  | [optional]
-**date** | **\DateTime** |  | [optional]
 **taxStatus** | [**\SynergiTech\Staffology\Model\CISTaxStatus**](CISTaxStatus.md) |  | [optional]
 **verificationResponse** | [**\SynergiTech\Staffology\Model\ContractCisSubContractor**](ContractCisSubContractor.md) |  | [optional]
 

@@ -1,6 +1,8 @@
 # Generate The Library From YAML
 
-We've cached a copy of the swagger.yaml to avoid annoying their API so you can do something like this.
+To generate an updated library you will first need to replace swagger.json with the latest version from https://github.com/SynergiTech/staffology-swagger.
+
+Once this is done you can run the following from the root of this project to generate the library. You will need to have docker installed to do this.
 
 ```sh
 docker run --rm -v "$(pwd):/local" openapitools/openapi-generator-cli generate \
@@ -12,5 +14,3 @@ docker run --rm -v "$(pwd):/local" openapitools/openapi-generator-cli generate \
     --global-property apiTests=false,modelTests=false \
     --output /local
 ```
-
-You will need to edit the README.md back to something which makes sense. You will also need to exclude the generate directory and find/replace `http://localhost` with `https://api.iplicit.com` and `new GuzzleHttp\Client()` with `config: $config`

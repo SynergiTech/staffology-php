@@ -79,7 +79,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/plain`, `application/json`, `text/json`
+- **Accept**: `application/json`, `text/json`, `text/plain`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -271,7 +271,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/plain`, `application/json`, `text/json`
+- **Accept**: `application/json`, `text/json`, `text/plain`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -337,7 +337,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/plain`, `application/json`, `text/json`
+- **Accept**: `application/json`, `text/json`, `text/plain`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -401,7 +401,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/plain`, `application/json`, `text/json`
+- **Accept**: `application/json`, `text/json`, `text/plain`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -469,7 +469,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`, `application/pdf`, `text/html`, `application/octet-stream`
+- **Accept**: `application/json`, `application/octet-stream`, `application/pdf`, `text/html`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -533,7 +533,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/plain`, `application/json`, `text/json`
+- **Accept**: `application/json`, `text/json`, `text/plain`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -721,7 +721,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/plain`, `application/json`, `text/json`
+- **Accept**: `application/json`, `text/json`, `text/plain`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -783,7 +783,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/plain`, `application/json`, `text/json`
+- **Accept**: `application/json`, `text/json`, `text/plain`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -845,7 +845,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/plain`, `application/json`, `text/json`
+- **Accept**: `application/json`, `text/json`, `text/plain`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -909,7 +909,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/plain`, `application/json`, `text/json`
+- **Accept**: `application/json`, `text/json`, `text/plain`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -918,7 +918,7 @@ try {
 ## `setStateAutoEnrolment()`
 
 ```php
-setStateAutoEnrolment($employerId, $employeeId, $state, $status, $stateDate, $pensionId, $workerGroupId, $startActionAlreadyReported, $endActionAlreadyReported): \SynergiTech\Staffology\Model\AeAssessment
+setStateAutoEnrolment($employerId, $employeeId, $state, $status, $stateDate, $pensionSchemeId, $workerGroupId, $startActionAlreadyReported, $endActionAlreadyReported, $pensionId): \SynergiTech\Staffology\Model\AeAssessment
 ```
 
 Update State
@@ -949,13 +949,14 @@ $employeeId = 'employeeId_example'; // string | The Id of the Employee you want 
 $state = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\AeEmployeeState(); // \SynergiTech\Staffology\Model\AeEmployeeState | The AutoEnrolment State to set for the Employee
 $status = new \SynergiTech\Staffology\Model\\SynergiTech\Staffology\Model\AeStatus(); // \SynergiTech\Staffology\Model\AeStatus
 $stateDate = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Optional. Will default to the current date
-$pensionId = 'pensionId_example'; // string | Optional. Used to override the default AE Pension. Only valid with states of Enrol, VoluntaryJoiner or OptIn
+$pensionSchemeId = 'pensionSchemeId_example'; // string | Optional. Used to override the default AE Pension. Only valid with states of Enrol, VoluntaryJoiner or OptIn
 $workerGroupId = 'workerGroupId_example'; // string | Optional. Used to override the default AE Pension Workergroup. Only valid with states of Enrol, Join or OptIn. Must be provided if a pensionId is being provided.
-$startActionAlreadyReported = false; // bool
-$endActionAlreadyReported = false; // bool
+$startActionAlreadyReported = false; // bool | Optional. Set to true if the employee has already been reported to the pension provider as a joiner.
+$endActionAlreadyReported = false; // bool | Optional. Set to true if the employee has already been reported to the pension provider as a leaver.
+$pensionId = 'pensionId_example'; // string | Optional. The specific Pension UniqueId.
 
 try {
-    $result = $apiInstance->setStateAutoEnrolment($employerId, $employeeId, $state, $status, $stateDate, $pensionId, $workerGroupId, $startActionAlreadyReported, $endActionAlreadyReported);
+    $result = $apiInstance->setStateAutoEnrolment($employerId, $employeeId, $state, $status, $stateDate, $pensionSchemeId, $workerGroupId, $startActionAlreadyReported, $endActionAlreadyReported, $pensionId);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AutoEnrolmentApi->setStateAutoEnrolment: ', $e->getMessage(), PHP_EOL;
@@ -971,10 +972,11 @@ try {
 | **state** | [**\SynergiTech\Staffology\Model\AeEmployeeState**](../Model/.md)| The AutoEnrolment State to set for the Employee | [optional] |
 | **status** | [**\SynergiTech\Staffology\Model\AeStatus**](../Model/.md)|  | [optional] |
 | **stateDate** | **\DateTime**| Optional. Will default to the current date | [optional] |
-| **pensionId** | **string**| Optional. Used to override the default AE Pension. Only valid with states of Enrol, VoluntaryJoiner or OptIn | [optional] |
+| **pensionSchemeId** | **string**| Optional. Used to override the default AE Pension. Only valid with states of Enrol, VoluntaryJoiner or OptIn | [optional] |
 | **workerGroupId** | **string**| Optional. Used to override the default AE Pension Workergroup. Only valid with states of Enrol, Join or OptIn. Must be provided if a pensionId is being provided. | [optional] |
-| **startActionAlreadyReported** | **bool**|  | [optional] [default to false] |
-| **endActionAlreadyReported** | **bool**|  | [optional] [default to false] |
+| **startActionAlreadyReported** | **bool**| Optional. Set to true if the employee has already been reported to the pension provider as a joiner. | [optional] [default to false] |
+| **endActionAlreadyReported** | **bool**| Optional. Set to true if the employee has already been reported to the pension provider as a leaver. | [optional] [default to false] |
+| **pensionId** | **string**| Optional. The specific Pension UniqueId. | [optional] |
 
 ### Return type
 
@@ -987,7 +989,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/plain`, `application/json`, `text/json`
+- **Accept**: `application/json`, `text/json`, `text/plain`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

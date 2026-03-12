@@ -4,22 +4,22 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**daysInPeriod** | **int** |  | [optional]
+**department** | **string** |  | [optional]
 **employee** | [**\SynergiTech\Staffology\Model\Item**](Item.md) |  | [optional]
 **employeesFullName** | **string** |  | [optional]
 **employeesNINO** | **string** |  | [optional]
 **employeesPayrollReferenceNumber** | **string** |  | [optional]
+**furloughEnd** | **\DateTime** |  | [optional]
+**furloughStart** | **\DateTime** |  | [optional]
 **furloughedDays** | **int** |  | [optional]
-**daysInPeriod** | **int** |  | [optional]
-**hoursNormallyWorked** | **float** |  | [optional]
-**hoursFurloughed** | **float** |  | [optional]
-**percentageOfFurloughedDaysWorked** | **float** |  | [optional]
 **grossPay** | **float** |  | [optional]
 **grossPayClaim** | **float** |  | [optional]
+**hoursFurloughed** | **float** |  | [optional]
+**hoursNormallyWorked** | **float** |  | [optional]
 **niClaim** | **float** |  | [optional]
 **pensionClaim** | **float** |  | [optional]
+**percentageOfFurloughedDaysWorked** | **float** |  | [optional]
 **totalClaim** | **float** |  | [optional] [readonly]
-**furloughStart** | **\DateTime** |  | [optional]
-**furloughEnd** | **\DateTime** |  | [optional]
-**department** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

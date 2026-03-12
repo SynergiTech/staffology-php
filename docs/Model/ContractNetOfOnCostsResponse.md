@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**salary** | **float** |  | [optional]
-**holidayPay** | **float** |  | [optional]
-**employersPensionContribution** | **float** |  | [optional]
+**apprenticeshipLevy** | **float** |  | [optional]
 **employeesPensionContribution** | **float** |  | [optional]
 **employersNi** | **float** |  | [optional]
-**apprenticeshipLevy** | **float** |  | [optional]
+**employersPensionContribution** | **float** |  | [optional]
 **grossDailyRate** | **float** |  | [optional]
-**totalFees** | **float** |  | [optional]
-**numberOfDays** | **float** |  | [optional]
-**simulation** | [**\SynergiTech\Staffology\Model\ContractNetOfOnCostsSimulationResponse**](ContractNetOfOnCostsSimulationResponse.md) |  | [optional]
 **holInclusiveSimulation** | [**\SynergiTech\Staffology\Model\ContractNetOfOnCostsSimulationResponse**](ContractNetOfOnCostsSimulationResponse.md) |  | [optional]
+**holidayPay** | **float** |  | [optional]
+**numberOfDays** | **float** |  | [optional]
+**salary** | **float** |  | [optional]
+**simulation** | [**\SynergiTech\Staffology\Model\ContractNetOfOnCostsSimulationResponse**](ContractNetOfOnCostsSimulationResponse.md) |  | [optional]
+**totalFees** | **float** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

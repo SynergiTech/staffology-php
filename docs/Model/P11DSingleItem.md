@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**typeLetter** | **string** |  | [optional]
-**taxablePmt** | **string** |  | [optional]
+**annValProRata** | **string** |  | [optional]
+**cashEquivOrRelevantAmt** | **string** |  | [optional]
+**costOrAmtForgone** | **string** |  | [optional]
+**desc** | **string** |  | [optional]
 **excess** | **string** |  | [optional]
+**grossOrAmtForgone** | **string** |  | [optional]
+**madeGood** | **string** |  | [optional]
+**other** | **string** |  | [optional]
+**taxablePmt** | **string** |  | [optional]
 **taxablePmtOrRelevantAmt** | **string** |  | [optional]
 **tradingOrgInd** | **string** |  | [optional]
-**desc** | **string** |  | [optional]
-**other** | **string** |  | [optional]
-**annValProRata** | **string** |  | [optional]
-**grossOrAmtForgone** | **string** |  | [optional]
-**costOrAmtForgone** | **string** |  | [optional]
-**madeGood** | **string** |  | [optional]
-**cashEquivOrRelevantAmt** | **string** |  | [optional]
+**typeLetter** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
